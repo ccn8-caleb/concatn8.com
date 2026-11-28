@@ -7,7 +7,7 @@
   {{if .Site.Status}}<p class="status"><span class="dot" aria-hidden="true"></span>{{.Site.Status}}</p>{{end}}
   <p class="actions">
     <a class="btn primary" href="{{url "/cloud/"}}">{{t "See my cloud work"}}</a>
-    {{range .Site.Links}}<a class="btn" href="{{.URL}}" rel="me">{{.Label}}</a>{{end}}
+    {{range .Site.Links}}<a class="btn" href="{{.URL}}" rel="me">{{with .Icon}}{{template "icon" .}}{{end}}{{.Label}}</a>{{end}}
   </p>
 </section>
 

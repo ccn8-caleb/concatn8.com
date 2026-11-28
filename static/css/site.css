@@ -438,8 +438,8 @@ main section > h2::after, .section-head h2::after {
    Sized in container units, so the same frame scales from a card to the
    project page. Devices stay near-black in both themes; the laptop base
    follows the theme. */
+.showcase { container-type: inline-size; position: relative; margin: 0; overflow: hidden; }
 .mockup {
-  container-type: inline-size; position: relative; margin: 0; overflow: hidden;
   --bezel: #0c0c0f; --base-hi: #e8e8ec; --base-lo: #a6a6ae; --edge: rgb(0 0 0 / 0.08);
 }
 :root[data-theme="dark"] .mockup { --base-hi: #5a5a63; --base-lo: #2a2a30; --edge: rgb(255 255 255 / 0.10); }
@@ -489,16 +489,6 @@ main section > h2::after, .section-head h2::after {
 .lid, .phone { -webkit-box-reflect: below 0.2cqw linear-gradient(transparent 82%, rgb(255 255 255 / 0.10)); }
 .laptop { -webkit-box-reflect: none; }
 
-/* Light or dark screens follow the site's theme. Hidden images aren't
-   fetched (they're lazy), so a visitor downloads one set. */
-.mockup .screen .shot-dark { display: none; } /* must outrank .mockup .screen img */
-:root[data-theme="dark"] .mockup .shot-dark { display: block; }
-:root[data-theme="dark"] .mockup .shot-light:has(+ .shot-dark) { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .mockup .shot-dark { display: block; }
-  :root:not([data-theme="light"]) .mockup .shot-light:has(+ .shot-dark) { display: none; }
-}
-
 /* No screenshots yet: the name on a soft wash of the project's color. */
 .mockup-empty .screen {
   display: grid; place-items: center;
@@ -508,7 +498,7 @@ main section > h2::after, .section-head h2::after {
 .phone .ph { font-size: 1.5cqw; writing-mode: vertical-rl; }
 
 /* In a card: full-bleed across the top, on a wash of the project color. */
-.project-card .mockup {
+.project-card .showcase {
   margin: -1.25rem -1.35rem 1rem; aspect-ratio: 16 / 9;
   border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
   background: radial-gradient(120% 90% at 50% 0%, var(--g-soft, var(--accent-soft)), transparent 70%);
@@ -520,11 +510,34 @@ main section > h2::after, .section-head h2::after {
 }
 
 /* On a project page: wider, with a little more air. */
-.mockup-hero .mockup {
+.mockup-hero .showcase {
   aspect-ratio: 16 / 9; margin: 0.5rem 0 1.75rem; border-radius: var(--radius);
   border: 1px solid var(--line);
   background: radial-gradient(120% 90% at 50% 0%, var(--g-soft, var(--accent-soft)), transparent 70%);
 }
+
+/* Theme-matched images: .only-light / .only-dark pairs follow the site's
+   theme. Hidden lazy images aren't fetched, so a visitor downloads one. */
+.only-dark { display: none !important; }
+:root[data-theme="dark"] .only-dark { display: block !important; }
+:root[data-theme="dark"] .only-light { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block !important; }
+  :root:not([data-theme="light"]) .only-light { display: none !important; }
+}
+
+/* Brand showcase: a centered logo where a mockup doesn't fit. */
+.brand-show { display: grid; place-items: center; }
+.brand-logo { width: 56cqw; height: auto; }
+.brand-lockup { display: flex; align-items: center; gap: 3.5cqw; }
+.brand-icon { width: 15cqw; height: 15cqw; border-radius: 2.4cqw; box-shadow: 0 2cqw 4cqw -2cqw rgb(0 0 0 / 0.35); }
+.brand-label { font: 600 6.2cqw/1.1 var(--font); letter-spacing: -0.02em; color: var(--text); }
+.brand-wordmark { font: 700 11cqw/1 var(--display); letter-spacing: -0.03em; color: var(--text); }
+.brand-wordmark .plus { color: var(--accent-2); }
+
+/* Social icons in buttons and links. */
+.icon { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; vertical-align: -0.15em; margin-right: 0.45em; }
+.btn .icon { margin-right: 0.5em; }
 
 /* Japanese. Unbounded has no Japanese glyphs, so headings that are
    themselves Japanese use a Japanese gothic (Latin in them stays Chivo).

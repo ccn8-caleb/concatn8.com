@@ -47,6 +47,7 @@ type Site struct {
 type Link struct {
 	Label string `yaml:"label"`
 	URL   string `yaml:"url"`
+	Icon  string `yaml:"icon"` // github or linkedin (see the "icon" template)
 }
 
 // Highlight is a proof point on the home page: a short value and what it means.
@@ -102,6 +103,17 @@ type Goal struct {
 	Body  string `yaml:"body"`
 }
 
+// Brand replaces the laptop-and-phone mockup for projects that aren't apps
+// (template collections, this site). Paths are under static/.
+type Brand struct {
+	Logo     string `yaml:"logo"`      // full lockup image (light backgrounds)
+	LogoDark string `yaml:"logo_dark"` // the same for dark backgrounds
+	Icon     string `yaml:"icon"`      // a square service icon, shown with Label
+	Label    string `yaml:"label"`     // product name next to Icon
+	Alt      string `yaml:"alt"`       // what the logo says, when there's no Label
+	Wordmark bool   `yaml:"wordmark"`  // the site's own conca+n8 mark
+}
+
 // Preview tells tools/shots what to capture for a project's laptop-and-phone
 // mockup. The site only validates it; the screenshots are committed files.
 type Preview struct {
@@ -138,6 +150,7 @@ type Project struct {
 	Stack    []string    `yaml:"stack"`
 	Roadmap  []Milestone `yaml:"roadmap"`
 	Preview  *Preview    `yaml:"preview"` // how tools/shots captures the mockup screenshots
+	Brand    *Brand      `yaml:"brand"`   // shown instead of a mockup: a logo, icon or the site's wordmark
 
 	Slug   string        `yaml:"-"`
 	Body   template.HTML `yaml:"-"`

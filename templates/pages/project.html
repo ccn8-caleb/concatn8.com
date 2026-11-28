@@ -8,11 +8,11 @@
   {{template "project-meta" .}}
   <p class="actions">
     {{if .URL}}<a class="btn primary" href="{{.URL}}">{{tf "Open %s" .Title}}</a>{{end}}
-    {{with .GH}}<a class="btn" href="{{.HTMLURL}}">{{t "Source on GitHub"}}</a>{{end}}
-    {{if and (not .GH) .Repo}}<a class="btn" href="https://github.com/{{.Repo}}">{{t "Source on GitHub"}}</a>{{end}}
+    {{with .GH}}<a class="btn" href="{{.HTMLURL}}">{{template "icon" "github"}}{{t "Source on GitHub"}}</a>{{end}}
+    {{if and (not .GH) .Repo}}<a class="btn" href="https://github.com/{{.Repo}}">{{template "icon" "github"}}{{t "Source on GitHub"}}</a>{{end}}
     {{if .RepoNote}}<span class="muted">{{.RepoNote}}</span>{{end}}
   </p>
-  {{if .Shots}}<div class="mockup-hero">{{template "mockup" .}}</div>{{end}}
+  {{if .Brand}}<div class="mockup-hero">{{template "brand" .}}</div>{{else if .Shots}}<div class="mockup-hero">{{template "mockup" .}}</div>{{end}}
 
   {{if .Why}}
   <section class="why">

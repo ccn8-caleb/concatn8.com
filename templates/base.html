@@ -57,7 +57,7 @@
     <div class="wrap footer-row">
       <p>© {{year}} {{.Site.Name}} · {{.Site.Location}}</p>
       <ul class="footer-links">
-        {{range .Site.Links}}<li><a href="{{.URL}}" rel="me">{{.Label}}</a></li>{{end}}
+        {{range .Site.Links}}<li><a href="{{.URL}}" rel="me">{{with .Icon}}{{template "icon" .}}{{end}}{{.Label}}</a></li>{{end}}
         {{if .Notes}}<li><a href="/feed.xml" hreflang="en">{{t "Feed"}}</a></li>{{end}}
       </ul>
       <p class="built">{{t "Static site generated with Go"}} · <a href="https://github.com/{{.Site.SourceRepo}}">{{t "source"}}</a> · {{t "built"}} {{date .Built}}</p>

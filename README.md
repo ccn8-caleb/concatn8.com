@@ -99,3 +99,11 @@ names and hides the dev-mode 2FA badge:
       go -C tools/shots run . -only kintsugi
 
 Re-run it after a project's front page changes, then commit the new images.
+
+Projects that aren't apps show a `brand` instead of a mockup (it takes precedence):
+
+    brand:
+      logo: /img/brands/terraform-onlight.png   # full lockup; logo_dark for dark mode
+      icon: /img/brands/aws-cloudformation.svg  # or a square icon with a label
+      label: AWS CloudFormation
+      wordmark: true                            # or this site's conca+n8 mark
