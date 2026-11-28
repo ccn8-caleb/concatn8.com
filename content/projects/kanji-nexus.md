@@ -33,6 +33,9 @@ There are no accounts and no server: it's all static files.
 
 ## How it's built
 
-I direct the work and an AI writes most of the code. Releases follow a branch flow
+I lead the project end to end: product direction, specifications, architecture
+decisions and code review. Most of the implementation is written by AI coding
+assistants (Claude and Gemini) working from those specs, and I review and test every
+change before it ships. Releases follow a branch flow
 (feature → `development` → `master`), CI checks lint, formatting and the changelog,
 and every version is recorded.
