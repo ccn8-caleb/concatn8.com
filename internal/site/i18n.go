@@ -51,11 +51,12 @@ var ui = map[string]map[string]string{
 		"Skills": "スキル",
 
 		// Projects
-		"Updated":          "更新",
-		"Open %s":          "%s を開く",
-		"Source on GitHub": "GitHub のソース",
-		"Why I built it":   "作った理由",
-		"Stack":            "技術スタック",
+		"Updated":                    "更新",
+		"Open %s":                    "%s を開く",
+		"Source on GitHub":           "GitHub のソース",
+		"Why I built it":             "作った理由",
+		"Stack":                      "技術スタック",
+		"%s on a laptop and a phone": "ノートパソコンとスマートフォンで表示した %s",
 
 		// Roadmap
 		"Goals":    "目標",

@@ -5,6 +5,8 @@ order: 4
 status: Live
 summary: This site, built by a small static site generator in Go and deployed to GitHub Pages by GitHub Actions.
 repo: ccn8-caleb/concatn8.com
+preview:
+  url: https://concatn8.com/
 why: |
   I wanted a portfolio that shows the work instead of describing it. That includes how
   the site itself is built and shipped.

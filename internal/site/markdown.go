@@ -43,7 +43,7 @@ func inlineMarkdown(src string) template.HTML {
 // assets and feed that only exist once, at the root.
 var siteHref = regexp.MustCompile(`href="/([^/"][^"]*)?"`)
 
-var sharedPaths = []string{"css/", "js/", "fonts/", "favicon.svg", "feed.xml", "robots.txt", "sitemap.xml"}
+var sharedPaths = []string{"css/", "js/", "fonts/", "img/", "favicon.svg", "feed.xml", "robots.txt", "sitemap.xml"}
 
 // localizeLinks points root-relative page links in h at the prefixed copy of
 // the site: href="/cloud/" becomes href="/ja/cloud/" for prefix "/ja".

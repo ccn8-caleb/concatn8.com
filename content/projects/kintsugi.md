@@ -6,6 +6,13 @@ featured: true
 status: In development
 summary: An operator portal and platform blueprint that brings mixed infrastructure stacks into one control tower, written in Go.
 repo_note: The repository opens to the public soon.
+preview:  # no public deployment yet: a local dev-mode portal (see README, "Project screenshots")
+  url: http://localhost:9594/
+  login: /api/v1/auth/login
+  manual: true
+  theme_key: kintsugi_theme
+  # Hide the dev-mode 2FA badge; blur the host's container names (personal services).
+  css: "#twofa-status-badge { display: none !important } .container-icon-name { filter: blur(3px) }"
 why: |
   It's the app I wish I'd had at my last job: a clear-cut control tower where you can
   centralize mixed infrastructure stacks, get meaningful data out of them, and jump

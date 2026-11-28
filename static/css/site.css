@@ -434,6 +434,98 @@ main section > h2::after, .section-head h2::after {
   body { background: #fff; color: #000; }
 }
 
+/* ---- Laptop + phone mockups -------------------------------------------
+   Sized in container units, so the same frame scales from a card to the
+   project page. Devices stay near-black in both themes; the laptop base
+   follows the theme. */
+.mockup {
+  container-type: inline-size; position: relative; margin: 0; overflow: hidden;
+  --bezel: #0c0c0f; --base-hi: #e8e8ec; --base-lo: #a6a6ae; --edge: rgb(0 0 0 / 0.08);
+}
+:root[data-theme="dark"] .mockup { --base-hi: #5a5a63; --base-lo: #2a2a30; --edge: rgb(255 255 255 / 0.10); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mockup { --base-hi: #5a5a63; --base-lo: #2a2a30; --edge: rgb(255 255 255 / 0.10); }
+}
+.mockup > * { position: absolute; bottom: 7cqw; }
+.mockup::after { /* the shared floor line the devices stand on */
+  content: ""; position: absolute; left: 6cqw; right: 6cqw; bottom: 7cqw; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--edge), transparent);
+}
+.laptop { left: 4cqw; width: 72cqw; }
+.lid {
+  position: relative; width: 86%; margin: 0 auto; padding: 1.1cqw 1.1cqw 1.6cqw;
+  background: var(--bezel); border-radius: 2.2cqw 2.2cqw 0.4cqw 0.4cqw;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.lid::before { /* camera notch */
+  content: ""; position: absolute; top: 0; left: 50%; width: 7cqw; height: 1.3cqw;
+  transform: translateX(-50%); background: var(--bezel); border-radius: 0 0 0.8cqw 0.8cqw; z-index: 1;
+}
+.laptop .screen { aspect-ratio: 16 / 10; }
+.base {
+  position: relative; height: 1.9cqw;
+  background: linear-gradient(var(--base-hi), var(--base-lo));
+  border-radius: 0.3cqw 0.3cqw 2.4cqw 2.4cqw / 0.3cqw 0.3cqw 1.6cqw 1.6cqw;
+  box-shadow: 0 0 0 1px var(--edge), 0 2.5cqw 3cqw -2cqw rgb(0 0 0 / 0.35);
+}
+.base::before { /* thumb scoop */
+  content: ""; position: absolute; top: 0; left: 50%; width: 11cqw; height: 0.7cqw;
+  transform: translateX(-50%); background: var(--base-lo); border-radius: 0 0 0.8cqw 0.8cqw; opacity: 0.6;
+}
+.phone {
+  right: 6cqw; width: 15cqw; padding: 0.7cqw;
+  background: var(--bezel); border-radius: 2.6cqw;
+  box-shadow: 0 0 0 1px var(--edge), 0 2.5cqw 3cqw -2cqw rgb(0 0 0 / 0.35);
+}
+.phone::before { /* dynamic island */
+  content: ""; position: absolute; top: 1.5cqw; left: 50%; width: 4.4cqw; height: 1.15cqw;
+  transform: translateX(-50%); background: var(--bezel); border-radius: 1cqw; z-index: 1;
+}
+.phone .screen { aspect-ratio: 390 / 844; border-radius: 2cqw; }
+.mockup .screen { position: relative; overflow: hidden; background: var(--surface); }
+.laptop .screen { border-radius: 0.5cqw; }
+.mockup .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Faint reflection on the floor, where the browser supports it. */
+.lid, .phone { -webkit-box-reflect: below 0.2cqw linear-gradient(transparent 82%, rgb(255 255 255 / 0.10)); }
+.laptop { -webkit-box-reflect: none; }
+
+/* Light or dark screens follow the site's theme. Hidden images aren't
+   fetched (they're lazy), so a visitor downloads one set. */
+.mockup .screen .shot-dark { display: none; } /* must outrank .mockup .screen img */
+:root[data-theme="dark"] .mockup .shot-dark { display: block; }
+:root[data-theme="dark"] .mockup .shot-light:has(+ .shot-dark) { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mockup .shot-dark { display: block; }
+  :root:not([data-theme="light"]) .mockup .shot-light:has(+ .shot-dark) { display: none; }
+}
+
+/* No screenshots yet: the name on a soft wash of the project's color. */
+.mockup-empty .screen {
+  display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--g-soft, var(--accent-soft)), var(--surface) 75%);
+}
+.mockup-empty .ph { font: 700 3.6cqw/1 var(--display); color: var(--g, var(--accent)); letter-spacing: -0.02em; }
+.phone .ph { font-size: 1.5cqw; writing-mode: vertical-rl; }
+
+/* In a card: full-bleed across the top, on a wash of the project color. */
+.project-card .mockup {
+  margin: -1.25rem -1.35rem 1rem; aspect-ratio: 16 / 9;
+  border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 0%, var(--g-soft, var(--accent-soft)), transparent 70%);
+}
+.project-card .mockup > * { transition: transform 0.35s var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .laptop { transform: translateY(-0.6cqw); }
+  .project-card:hover .phone { transform: translateY(-1.1cqw); }
+}
+
+/* On a project page: wider, with a little more air. */
+.mockup-hero .mockup {
+  aspect-ratio: 16 / 9; margin: 0.5rem 0 1.75rem; border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 0%, var(--g-soft, var(--accent-soft)), transparent 70%);
+}
+
 /* Japanese. Unbounded has no Japanese glyphs, so headings that are
    themselves Japanese use a Japanese gothic (Latin in them stays Chivo).
    English headings on Japanese pages (untranslated projects, the name) and

@@ -7,6 +7,8 @@ status: Live
 summary: Map the kanji shared across your vocabulary as a connected graph, then drill it with spaced repetition. Runs in the browser and imports Anki decks.
 url: https://kanjinexus.concatn8.com
 repo: ccn8-caleb/kanji-nexus
+preview:
+  theme_key: kanji_nexus_theme
 why: |
   I wanted to see which kanji are shared by the vocabulary I come across in daily life.
   Over time it became clear that its real form is an open-source data tool for

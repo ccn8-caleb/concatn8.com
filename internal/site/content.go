@@ -102,6 +102,20 @@ type Goal struct {
 	Body  string `yaml:"body"`
 }
 
+// Preview tells tools/shots what to capture for a project's laptop-and-phone
+// mockup. The site only validates it; the screenshots are committed files.
+type Preview struct {
+	URL      string   `yaml:"url"`       // page to capture; defaults to the project's url
+	Click    []string `yaml:"click"`     // CSS selectors to click first, in order
+	Ready    string   `yaml:"ready"`     // CSS selector to wait for before capturing
+	Wait     int      `yaml:"wait"`      // extra settle time in ms
+	Skip     bool     `yaml:"skip"`      // don't capture this project
+	Login    string   `yaml:"login"`     // endpoint to sign in at first (credentials from $SHOTS_LOGIN)
+	Manual   bool     `yaml:"manual"`    // capture only with -only (e.g. a local dev server)
+	CSS      string   `yaml:"css"`       // added to the page before the capture
+	ThemeKey string   `yaml:"theme_key"` // localStorage key the app keeps "light"/"dark" in
+}
+
 // Milestone is one roadmap item. Status is done, now, next or later.
 type Milestone struct {
 	Title  string `yaml:"title"`
@@ -123,10 +137,13 @@ type Project struct {
 	RepoNote string      `yaml:"repo_note"` // shown instead of a repo link
 	Stack    []string    `yaml:"stack"`
 	Roadmap  []Milestone `yaml:"roadmap"`
+	Preview  *Preview    `yaml:"preview"` // how tools/shots captures the mockup screenshots
 
 	Slug   string        `yaml:"-"`
 	Body   template.HTML `yaml:"-"`
 	GH     *RepoInfo     `yaml:"-"`
+	Shots  bool          `yaml:"-"` // static/img/projects/<slug>-{desktop,mobile}.webp exist
+	Dark   bool          `yaml:"-"` // and the -dark.webp versions too
 	Lang   string        `yaml:"-"` // language the text came in
 	Prefix string        `yaml:"-"`
 }
@@ -246,6 +263,13 @@ func Load(root string, drafts bool, lang string) (*Content, error) {
 		return nil, err
 	}
 
+	for _, p := range c.Projects {
+		img := func(name string) bool {
+			return fileExists(filepath.Join(root, "static", "img", "projects", p.Slug+"-"+name+".webp"))
+		}
+		p.Shots = img("desktop") && img("mobile")
+		p.Dark = p.Shots && img("desktop-dark") && img("mobile-dark")
+	}
 	sort.SliceStable(c.Projects, func(i, j int) bool { return c.Projects[i].Order < c.Projects[j].Order })
 	sort.SliceStable(c.Notes, func(i, j int) bool { return c.Notes[i].Date.After(c.Notes[j].Date) })
 	sort.SliceStable(c.Pages, func(i, j int) bool { return c.Pages[i].Order < c.Pages[j].Order })
@@ -431,4 +455,9 @@ func splitFrontMatter(b []byte) (fm, body []byte, err error) {
 		return nil, nil, fmt.Errorf("unterminated front matter")
 	}
 	return []byte(rest[:end]), []byte(rest[end+len("\n---\n"):]), nil
+}
+
+func fileExists(p string) bool {
+	_, err := os.Stat(p)
+	return err == nil
 }

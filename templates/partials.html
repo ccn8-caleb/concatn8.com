@@ -1,5 +1,6 @@
 {{define "project-card"}}
 <article class="card project-card g-{{.Group}} p-{{.Slug}}" {{langattr .Lang}}>
+  {{template "mockup" .}}
   <h3><a href="{{.Path}}">{{.Title}}</a></h3>
   <p>{{mdi .Summary}}</p>
   {{template "project-meta" .}}
@@ -33,3 +34,21 @@
 {{end}}
 
 {{define "tags"}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+
+{{/* A laptop and a phone showing the project's front page. Screens come from
+     tools/shots; without them both screens show the project name instead. */}}
+{{define "mockup"}}
+<figure class="mockup{{if not .Shots}} mockup-empty{{end}}" role="img" aria-label="{{tf "%s on a laptop and a phone" .Title}}">
+  <div class="laptop">
+    <div class="lid"><div class="screen">
+      {{- if .Shots}}<img class="shot-light" src="/img/projects/{{.Slug}}-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">{{if .Dark}}<img class="shot-dark" src="/img/projects/{{.Slug}}-desktop-dark.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">{{end}}
+      {{- else}}<span class="ph" lang="en">{{.Title}}</span>{{end -}}
+    </div></div>
+    <div class="base"></div>
+  </div>
+  <div class="phone"><div class="screen">
+    {{- if .Shots}}<img class="shot-light" src="/img/projects/{{.Slug}}-mobile.webp" alt="" width="390" height="844" loading="lazy" decoding="async">{{if .Dark}}<img class="shot-dark" src="/img/projects/{{.Slug}}-mobile-dark.webp" alt="" width="390" height="844" loading="lazy" decoding="async">{{end}}
+    {{- else}}<span class="ph" lang="en">{{.Title}}</span>{{end -}}
+  </div></div>
+</figure>
+{{end}}

@@ -7,6 +7,10 @@ status: Live
 summary: Break Japanese sentences into their parts, match grammar patterns, and drill them. A sister project to Kanji Nexus.
 url: https://reibun.concatn8.com
 repo: ccn8-caleb/reibun
+preview:  # tools/shots: analyse the first example sentence so the screen isn't empty
+  theme_key: reibun_theme
+  click: ["#bd-examples [data-example]"]
+  ready: "#bd-toolbar:not([hidden])"
 why: |
   I wanted to see how Japanese sentences are built: to reveal the parts of a sentence
   and collect grammar constructions for analysis and morphological research. Like Kanji

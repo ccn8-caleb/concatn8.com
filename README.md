@@ -62,3 +62,40 @@ each page (a click is remembered; a browser set to Japanese starts in Japanese).
 - Japanese pages load IBM Plex Sans JP from `static/css/fonts-ja.css` (self-hosted
   Google Fonts slices in `static/fonts/ibm-plex-sans-jp/`; a page downloads only the
   slices for the characters it uses). English pages don't load it.
+
+### Project screenshots (laptop + phone mockups)
+
+Cards and project pages show each project's front page on a laptop and a phone. The
+frames are CSS; the screens are WebP files in `static/img/projects/`, captured with a
+small Go tool (its own module, so the site doesn't depend on chromedp):
+
+    go -C tools/shots run . [-only reibun] [-chrome /path/to/chrome] [-no-sandbox]
+
+It reads each project's `url`, or a `preview` block in the front matter:
+
+    preview:
+      url: https://example.com/      # what to capture (defaults to url)
+      click: ["#button"]             # clicked in order before the capture
+      ready: "#result:not([hidden])" # waited for before the capture
+      skip: true                     # never capture (the card shows the name instead)
+      css: "#badge { display: none }" # applied just before the capture
+      login: /api/v1/auth/login      # POST $SHOTS_LOGIN (JSON) here first
+      manual: true                   # only with -only (needs a local server)
+      theme_key: app_theme           # localStorage key the app keeps "light"/"dark" in
+
+Every screen is captured twice, light (`<slug>-desktop.webp`) and dark
+(`<slug>-desktop-dark.webp`), and the mockups show the set that matches the site's
+theme. Apps that follow the system setting need no `theme_key`; the tool emulates
+`prefers-color-scheme` too.
+
+Kintsugi has no public deployment, so its screens come from a local dev-mode portal
+(the same setup as its Playwright tests). The capture blurs the host's container
+names and hides the dev-mode 2FA badge:
+
+    # in ../kintsugi/portal: KINTSUGI_DEV_MODE=true DEV_BYPASS_2FA=true PORT=9594 \
+    #   PUBLIC_URL=http://localhost:9594 KINTSUGI_REPO_ROOT=.. \
+    #   DATABASE_URL=postgres://…/kintsugi_e2e go run ./cmd/server
+    SHOTS_LOGIN='{"email":"admin@kintsugi.local","password":"kintsugi-dev","totp":"000000"}' \
+      go -C tools/shots run . -only kintsugi
+
+Re-run it after a project's front page changes, then commit the new images.
