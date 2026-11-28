@@ -1,0 +1,56 @@
+# Japanese for cloud.yaml. Lists are replaced whole, so every item is copied.
+# Official certification, service and tool names stay in English.
+# DRAFT translation: review before publishing.
+
+intro: |
+  仕事では主に AWS と Azure を扱ってきました。コンテナプラットフォーム、そこへ
+  デプロイするパイプライン、その土台となる Infrastructure as Code です。勤務先は
+  社名ではなく概要で記載しています。
+
+certifications:
+  - code: SOA-C03
+    name: AWS Certified CloudOps Engineer – Associate
+    issuer: Amazon Web Services
+    earned: 2026年7月
+    current: true
+  - code: SOA-C02
+    name: AWS Certified SysOps Administrator – Associate
+    issuer: Amazon Web Services
+    earned: ""          # TODO year (same as cloud.yaml)
+    current: false
+  - code: AZ-104
+    name: Microsoft Certified – Azure Administrator Associate
+    issuer: Microsoft
+    earned: ""          # TODO year (same as cloud.yaml)
+    current: false
+
+experience:
+  - role: クラウドエンジニア（プロジェクトリード）    # TODO confirm, as in cloud.yaml
+    context: 中規模 SaaS 企業 · 少人数のクラウドエンジニアリングチーム
+    summary: |
+      AWS と Azure にまたがるさまざまなインフラプロジェクトをリードしました。プロダクトが
+      稼働するコンテナプラットフォームから、そこへデプロイするパイプラインまでを
+      担当しました。
+    outcomes:
+      # One line: a wrapped plain YAML value joins its lines with a space.
+      - ホスティング環境の大部分を Linux VM から Kubernetes（EKS、AKS）と ECS へ移行し、**ホスティングコストを約 30% 削減**、運用・保守の負担も大きく減らしました。
+      - GitLab CI と GitHub Actions でデプロイパイプラインを構築・運用しました。
+      - Terraform と CloudFormation で Infrastructure as Code を管理しました。
+    services: [Amazon EKS, Amazon ECS, Azure Kubernetes Service, AWS CloudFormation]
+    tools: [Terraform, Kubernetes, Docker, GitLab CI, GitHub Actions]
+
+skills:
+  - name: クラウド
+    items: [AWS, Azure, Cloudflare]
+  - name: コンテナ
+    items: [Kubernetes, EKS, AKS, ECS, Docker, Helm]
+  - name: Infrastructure as Code
+    items: [Terraform, CloudFormation]
+  - name: CI/CD
+    items: [GitHub Actions, GitLab CI, GitHub Pages]
+  - name: オブザーバビリティ
+    items: [Prometheus, Grafana, cAdvisor]
+  - name: ID・シークレット管理
+    items: [OIDC / SSO, Authentik, OpenBao, AWS SSM]
+  - name: プログラミング言語
+    items: [Go, Bash, Python, JavaScript]

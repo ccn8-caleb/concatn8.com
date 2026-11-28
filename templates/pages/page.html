@@ -1,0 +1,9 @@
+{{define "content"}}
+{{with .Data}}
+<article class="prose-page" {{langattr .Lang}}>
+  {{if ne .Lang $.Lang}}<p class="lang-note" lang="{{$.Lang}}">{{t "This page is in English."}}</p>{{end}}
+  <h1>{{.Title}}{{if .Draft}} <span class="pill">{{t "draft"}}</span>{{end}}</h1>
+  <div class="prose">{{.Body}}</div>
+</article>
+{{end}}
+{{end}}

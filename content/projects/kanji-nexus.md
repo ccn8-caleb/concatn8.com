@@ -1,0 +1,38 @@
+---
+title: Kanji Nexus
+group: japanese
+order: 10
+featured: true
+status: Live
+summary: Map the kanji shared across your vocabulary as a connected graph, then drill it with spaced repetition. Runs in the browser and imports Anki decks.
+url: https://kanjinexus.concatn8.com
+repo: ccn8-caleb/kanji-nexus
+why: |
+  I wanted to see which kanji are shared by the vocabulary I come across in daily life.
+  Over time it became clear that its real form is an open-source data tool for
+  collections of Japanese words, and it could serve as an archetype for other languages
+  too.
+stack: [JavaScript (ES modules), d3-force, sql.js, PWA, GitHub Actions, GitHub Pages, Cloudflare]
+roadmap:
+  - title: Open-source data tool for collections of Japanese words
+    status: now
+  - title: Archetype for other languages
+    status: later
+---
+
+- **Map:** an interactive graph of kanji and the words that use them, with typed links,
+  auto-arrange, and undo/redo.
+- **Stats and index:** the top kanji "hubs" in your vocabulary, plus a searchable
+  gojūon index.
+- **SRS drill:** SM-2 flashcards, from kanji to reading or the reverse, with homophones
+  masked.
+- **Anki import:** `.apkg`/`.colpkg`, including the newer zstd format, or CSV. Example
+  sentences and review progress come along, and files never leave the device.
+
+There are no accounts and no server: it's all static files.
+
+## How it's built
+
+I direct the work and an AI writes most of the code. Releases follow a branch flow
+(feature → `development` → `master`), CI checks lint, formatting and the changelog,
+and every version is recorded.

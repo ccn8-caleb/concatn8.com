@@ -1,0 +1,17 @@
+{{define "content"}}
+<header class="page-head">
+  <h1>{{t "Notes"}}</h1>
+  <p class="lede">{{t "Short writing on infrastructure, tools and building with AI."}} <a href="/feed.xml" hreflang="en">{{t "Atom feed (English)"}}</a></p>
+</header>
+<ul class="note-index">
+  {{range .Notes}}
+  <li {{langattr .Lang}}>
+    <time class="muted" datetime="{{iso .Date}}">{{date .Date}}</time>
+    <div>
+      <a href="{{.Path}}">{{.Title}}</a>{{if .Draft}} <span class="pill">{{t "draft"}}</span>{{end}}
+      {{if .Summary}}<p>{{.Summary}}</p>{{end}}
+    </div>
+  </li>
+  {{end}}
+</ul>
+{{end}}

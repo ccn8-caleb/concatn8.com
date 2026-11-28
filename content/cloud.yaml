@@ -1,0 +1,52 @@
+intro: |
+  Most of my professional work has been on AWS and Azure: container platforms, the
+  pipelines that deploy to them, and the infrastructure as code underneath. My
+  employers are described rather than named.
+
+certifications:
+  - code: SOA-C03
+    name: AWS Certified CloudOps Engineer – Associate
+    issuer: Amazon Web Services
+    earned: July 2026
+    current: true
+  - code: SOA-C02
+    name: AWS Certified SysOps Administrator – Associate
+    issuer: Amazon Web Services
+    earned: ""          # TODO year
+    current: false
+  - code: AZ-104
+    name: Microsoft Certified – Azure Administrator Associate
+    issuer: Microsoft
+    earned: ""          # TODO year
+    current: false
+
+experience:
+  - role: Cloud Engineer · project lead    # TODO confirm your title
+    context: Mid-sized SaaS company · small cloud engineering team
+    summary: |
+      Led a range of infrastructure projects across AWS and Azure, from the container
+      platforms our products ran on to the pipelines that deployed to them.
+    outcomes:
+      - Moved much of our hosted environment from Linux VMs onto Kubernetes (EKS, AKS)
+        and ECS, **cutting hosting costs by about 30%** and considerably reducing
+        maintenance overhead.
+      - Built and maintained deployment pipelines in GitLab CI and GitHub Actions.
+      - Managed infrastructure as code in Terraform and CloudFormation.
+    services: [Amazon EKS, Amazon ECS, Azure Kubernetes Service, AWS CloudFormation]
+    tools: [Terraform, Kubernetes, Docker, GitLab CI, GitHub Actions]
+
+skills:
+  - name: Cloud
+    items: [AWS, Azure, Cloudflare]
+  - name: Containers
+    items: [Kubernetes, EKS, AKS, ECS, Docker, Helm]
+  - name: Infrastructure as code
+    items: [Terraform, CloudFormation]
+  - name: CI/CD
+    items: [GitHub Actions, GitLab CI, GitHub Pages]
+  - name: Observability
+    items: [Prometheus, Grafana, cAdvisor]
+  - name: Identity & secrets
+    items: [OIDC / SSO, Authentik, OpenBao, AWS SSM]
+  - name: Languages
+    items: [Go, Bash, Python, JavaScript]

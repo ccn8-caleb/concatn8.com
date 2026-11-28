@@ -1,0 +1,51 @@
+# Japanese for site.yaml. Fields left out keep their English values; lists
+# (highlights, now, groups) are replaced whole, so copy every item.
+# DRAFT translation: review before publishing.
+
+title: プラットフォーム／クラウドエンジニア
+location: 東京
+tagline: 人と人、人と機会、そして明るい未来をつなぐシステムをつくっています。
+intro: |
+  東京在住のプラットフォーム／クラウドエンジニアです。中規模 SaaS 企業の少人数の
+  クラウドエンジニアリングチームで、ホスティング環境を Linux VM から Kubernetes と
+  ECS へ移行するプロジェクトをリードしました。個人では、日本語学習者のための無料の
+  オープンソースツールと、混在したインフラを一か所にまとめるプラットフォームを
+  開発しています。
+status: 日本での正社員のポジションを探しています。LinkedIn からご連絡ください。
+
+highlights:
+  - value: SOA-C03
+    label: AWS Certified CloudOps Engineer – Associate（2026年取得）
+    href: /cloud/
+  - value: −30%
+    label: VM から Kubernetes・ECS への移行をリードし、ホスティングコストを削減
+    href: /cloud/
+  - value: 3 アプリ
+    label: ログイン不要・無料の日本語学習ツールを公開中
+    href: /projects/
+  - value: JLPT N2
+    label: 2026年12月に受験予定 · 次は CKA（2027年第1四半期）
+    href: /roadmap/
+
+now:
+  - 2026年12月の **JLPT N2** に向けて勉強中
+  - リポジトリの公開に向けて、Kintsugi のテンプレートビルダーを仕上げ中
+  - Reibun の文法カタログを JLPT N5〜N1 の全範囲へ拡充中
+  - 2027年第1四半期の **Certified Kubernetes Administrator** 試験に向けて勉強中
+
+groups:
+  - id: infrastructure
+    title: プラットフォーム・インフラ
+    blurb: |
+      オープンに進めているプラットフォームの仕事です。混在したインフラのための
+      オペレーターポータルと、そこから生まれた Terraform・CloudFormation のテンプレートが
+      あります。
+  - id: japanese
+    title: 日本語学習スイート
+    blurb: |
+      ログイン不要で使える、無料の日本語学習 Web アプリを 3 つ公開しています。どれも
+      設計と方向づけは私が担い、実装は **Claude** と **Gemini** をパートナーにしています。
+      仕様とプロンプトを書き、すべての変更をレビューし、何をリリースするかを決めるのは
+      私です。デリバリーも担当しており、各アプリは GitHub Actions から Cloudflare 配下の
+      GitHub Pages へ、それぞれ concatn8.com のサブドメインでデプロイしています。
+      リリースごとに CI のゲートとバージョン付きの変更履歴があります。

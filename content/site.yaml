@@ -1,0 +1,59 @@
+# Identity, home page and project groups.
+# Text fields accept Markdown.
+
+name: Caleb Wallace
+title: Platform / Cloud Engineer
+location: Tokyo, Japan
+# Draft from your answer in .local/QUESTIONNAIRE.md §1.6.
+tagline: Building systems that connect people with each other, with opportunity, and with brighter futures.
+intro: |
+  I'm a platform and cloud engineer living in Tokyo. On a small cloud engineering team
+  at a mid-sized SaaS company, I led projects that moved our hosted environments from
+  Linux VMs onto Kubernetes and ECS. In my own time I build free, open-source tools for
+  people learning Japanese, and a platform that pulls mixed infrastructure into one
+  place.
+status: Looking for a full-time role in Japan. Reach me on LinkedIn.
+base_url: https://concatn8.com
+source_repo: ccn8-caleb/concatn8.com
+
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/calebmwallace/
+  - label: GitHub
+    url: https://github.com/ccn8-caleb
+
+highlights:
+  - value: SOA-C03
+    label: AWS Certified CloudOps Engineer – Associate, 2026
+    href: /cloud/
+  - value: −30%
+    label: hosting costs after leading VM → Kubernetes & ECS migrations
+    href: /cloud/
+  - value: 3 live apps
+    label: free, no-login tools for learning Japanese
+    href: /projects/
+  - value: JLPT N2
+    label: sitting December 2026 · CKA next, Q1 2027
+    href: /roadmap/
+
+now:
+  - Preparing for the **JLPT N2** in December 2026
+  - Finishing Kintsugi's template builder before opening the repository
+  - Expanding Reibun's grammar catalog toward full JLPT N5–N1 coverage
+  - Studying for the **Certified Kubernetes Administrator** exam, Q1 2027
+
+groups:
+  - id: infrastructure
+    title: Platform & infrastructure
+    blurb: |
+      Platform work I do in the open: an operator portal for mixed infrastructure, and
+      the Terraform and CloudFormation templates I build from it.
+  - id: japanese
+    title: Japanese learning suite
+    blurb: |
+      Three free, no-login web apps for learning Japanese. I design and direct each one,
+      working with **Claude** and **Gemini** as implementation partners: I write the
+      specs and prompts, review every change, and decide what ships. Delivery is mine
+      too. Each app deploys from GitHub Actions to GitHub Pages behind Cloudflare, on
+      its own concatn8.com subdomain, with CI gates and a versioned changelog for every
+      release.

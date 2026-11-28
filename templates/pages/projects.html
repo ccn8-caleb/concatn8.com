@@ -1,0 +1,14 @@
+{{define "content"}}
+<header class="page-head">
+  <h1>{{t "Projects"}}</h1>
+</header>
+{{range .Site.Groups}}
+<section class="g-{{.ID}}" {{langattr (index $.Langs "site")}}>
+  <h2>{{.Title}}</h2>
+  {{if .Blurb}}<div class="lede">{{md .Blurb}}</div>{{end}}
+  <div class="grid">
+    {{range $.ProjectsIn .ID}}{{template "project-card" .}}{{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

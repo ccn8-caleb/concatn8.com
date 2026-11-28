@@ -1,0 +1,12 @@
+{{define "content"}}
+{{with .Data}}
+<article class="prose-page" {{langattr .Lang}}>
+  <p class="crumbs" {{langattr $.Lang}}><a href="{{url "/notes/"}}">{{t "Notes"}}</a> /</p>
+  {{if ne .Lang $.Lang}}<p class="lang-note" lang="{{$.Lang}}">{{t "This page is in English."}}</p>{{end}}
+  <h1>{{.Title}}</h1>
+  <p class="muted"><time datetime="{{iso .Date}}">{{date .Date}}</time>{{if .Draft}} · <span class="pill">{{t "draft"}}</span>{{end}}</p>
+  <div class="prose">{{.Body}}</div>
+  {{if .Tags}}{{template "tags" .Tags}}{{end}}
+</article>
+{{end}}
+{{end}}

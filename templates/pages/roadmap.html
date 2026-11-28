@@ -1,0 +1,33 @@
+{{define "content"}}
+<header class="page-head">
+  <h1>{{t "Roadmap"}}</h1>
+  <div class="lede" {{langattr (index .Langs "roadmap")}}>{{md .Roadmap.Intro}}</div>
+</header>
+
+<section>
+  <h2>{{t "Goals"}}</h2>
+  <div class="grid grid-2" {{langattr (index .Langs "roadmap")}}>
+    {{range .Roadmap.Goals}}
+    <article class="card">
+      <h3>{{.Title}}</h3>
+      {{md .Body}}
+    </article>
+    {{end}}
+  </div>
+</section>
+
+<section>
+  <h2>{{t "Learning"}}</h2>
+  <div {{langattr (index .Langs "roadmap")}}>{{template "milestones" .Roadmap.Personal}}</div>
+</section>
+
+<section>
+  <h2>{{t "Projects"}}</h2>
+  {{range .Projects}}{{if .Roadmap}}
+  <div class="roadmap-project g-{{.Group}} p-{{.Slug}}" {{langattr .Lang}}>
+    <h3><a href="{{.Path}}">{{.Title}}</a></h3>
+    {{template "milestones" .Roadmap}}
+  </div>
+  {{end}}{{end}}
+</section>
+{{end}}

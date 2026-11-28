@@ -1,0 +1,42 @@
+intro: |
+  Where I'm headed and what I'm doing to get there. Project roadmaps come from each
+  project's own page.
+
+goals:
+  - title: The next one to two years
+    body: |
+      A full-time platform or cloud engineering role in Tokyo, or elsewhere in Japan,
+      at a company that wants someone with a genuine desire to learn and to build things
+      that solve hard problems. I've worked on small teams and big ones, as a lead and
+      as a team member. Either way, I do my best work on a team that's passionate about
+      what it builds.
+  - title: The long run
+    body: |
+      Keep building tools that help people. The personal projects I publish are free
+      and will stay that way: I won't sell them. I'm a proponent of free and open-source
+      software wherever it's practical.
+
+# status: done | now | next | later
+personal:
+  - title: AWS Certified CloudOps Engineer – Associate (SOA-C03)
+    when: July 2026
+    status: done
+  - title: JLPT N2
+    when: December 2026
+    status: now
+    detail: My reading is already close to N2 level. Speaking confidence is what I'm
+      building now, and it's a big part of why Shaberi exists.
+  - title: Go, deeper
+    when: ongoing
+    status: now
+    detail: More of my tooling is in Go now, including Kintsugi's portal and audit CLI,
+      Reibun's dictionary tools and this site. Next comes more of Kintsugi's
+      infrastructure tooling.
+  - title: Certified Kubernetes Administrator (CKA)
+    when: Q1 2027
+    status: next
+  - title: JLPT N1
+    when: after N2
+    status: later
+    detail: Same approach as N2. I'll keep studying with the tools I build and push
+      them further as I go.

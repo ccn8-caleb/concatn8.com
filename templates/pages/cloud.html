@@ -1,0 +1,48 @@
+{{define "content"}}
+<header class="page-head">
+  <h1>{{t "Cloud & platform work"}}</h1>
+  <div class="lede" {{langattr (index .Langs "cloud")}}>{{md .Cloud.Intro}}</div>
+</header>
+
+<section>
+  <h2>{{t "Certifications"}}</h2>
+  <ul class="certs" {{langattr (index .Langs "cloud")}}>
+    {{range .Cloud.Certifications}}
+    <li class="cert{{if not .Current}} cert-past{{end}}">
+      <span class="cert-code">{{.Code}}</span>
+      <span class="cert-name">{{.Name}}</span>
+      <span class="muted">{{.Issuer}}{{if .Earned}} · {{.Earned}}{{end}}{{if not .Current}} · {{t "previously held"}}{{end}}</span>
+    </li>
+    {{end}}
+  </ul>
+</section>
+
+<section>
+  <h2>{{t "Professional experience"}}</h2>
+  {{range .Cloud.Experience}}
+  <article class="card experience" {{langattr (index $.Langs "cloud")}}>
+    <h3>{{.Role}}</h3>
+    <p class="muted">{{.Context}}</p>
+    {{if .Summary}}{{md .Summary}}{{end}}
+    {{if .Outcomes}}<ul class="outcomes">{{range .Outcomes}}<li>{{mdi .}}</li>{{end}}</ul>{{end}}
+    {{if .Services}}<p class="label">{{t "Services"}}</p>{{template "tags" .Services}}{{end}}
+    {{if .Tools}}<p class="label">{{t "Tooling"}}</p>{{template "tags" .Tools}}{{end}}
+  </article>
+  {{end}}
+</section>
+
+<section>
+  <h2>{{t "In public"}}</h2>
+  <p class="muted">{{t "Infrastructure projects you can read the code for, or will be able to soon."}}</p>
+  <div class="grid grid-2">
+    {{range .ProjectsIn "infrastructure"}}{{template "project-card" .}}{{end}}
+  </div>
+</section>
+
+<section>
+  <h2>{{t "Skills"}}</h2>
+  <dl class="skills" {{langattr (index .Langs "cloud")}}>
+    {{range .Cloud.Skills}}<dt>{{.Name}}</dt><dd>{{template "tags" .Items}}</dd>{{end}}
+  </dl>
+</section>
+{{end}}

@@ -1,0 +1,35 @@
+{{define "project-card"}}
+<article class="card project-card g-{{.Group}} p-{{.Slug}}" {{langattr .Lang}}>
+  <h3><a href="{{.Path}}">{{.Title}}</a></h3>
+  <p>{{mdi .Summary}}</p>
+  {{template "project-meta" .}}
+</article>
+{{end}}
+
+{{define "project-meta"}}
+<ul class="meta">
+  {{if .Status}}<li class="pill">{{.Status}}</li>{{end}}
+  {{with .GH}}
+    {{if .Language}}<li>{{.Language}}</li>{{end}}
+    {{if recent .PushedAt}}<li>{{t "Updated"}} <time datetime="{{iso .PushedAt}}">{{month .PushedAt}}</time></li>{{end}}
+    {{if .Stars}}<li>★ {{.Stars}}</li>{{end}}
+  {{end}}
+  {{if .URL}}<li><a href="{{.URL}}">{{host .URL}}</a></li>{{end}}
+</ul>
+{{end}}
+
+{{define "milestones"}}
+<ol class="milestones">
+  {{range .}}
+  <li class="ms ms-{{.Status}}">
+    <span class="ms-status">{{status .Status}}</span>
+    <div>
+      <strong>{{.Title}}</strong>{{if .When}} <span class="muted">· {{.When}}</span>{{end}}
+      {{if .Detail}}<p>{{mdi .Detail}}</p>{{end}}
+    </div>
+  </li>
+  {{end}}
+</ol>
+{{end}}
+
+{{define "tags"}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}

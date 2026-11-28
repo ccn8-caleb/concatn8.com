@@ -1,0 +1,55 @@
+{{define "content"}}
+<section class="hero" {{langattr (index .Langs "site")}}>
+  <p class="eyebrow">{{.Site.Title}} · {{.Site.Location}}</p>
+  <h1>{{.Site.Name}}</h1>
+  <p class="tagline">{{.Site.Tagline}}</p>
+  <div class="intro">{{md .Site.Intro}}</div>
+  {{if .Site.Status}}<p class="status"><span class="dot" aria-hidden="true"></span>{{.Site.Status}}</p>{{end}}
+  <p class="actions">
+    <a class="btn primary" href="{{url "/cloud/"}}">{{t "See my cloud work"}}</a>
+    {{range .Site.Links}}<a class="btn" href="{{.URL}}" rel="me">{{.Label}}</a>{{end}}
+  </p>
+</section>
+
+<section aria-label="{{t "At a glance"}}" {{langattr (index .Langs "site")}}>
+  <ul class="highlights">
+    {{range .Site.Highlights}}
+    <li>{{if .Href}}<a href="{{url .Href}}">{{end}}<span class="hl-value">{{.Value}}</span><span class="hl-label">{{.Label}}</span>{{if .Href}}</a>{{end}}</li>
+    {{end}}
+  </ul>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>{{t "Selected work"}}</h2>
+    <a href="{{url "/projects/"}}">{{t "All projects →"}}</a>
+  </div>
+  <div class="grid grid-2">
+    {{range .Featured}}{{template "project-card" .}}{{end}}
+  </div>
+</section>
+
+{{if .Site.Now}}
+<section>
+  <div class="section-head">
+    <h2>{{t "Right now"}}</h2>
+    <a href="{{url "/roadmap/"}}">{{t "Roadmap →"}}</a>
+  </div>
+  <ul class="now" {{langattr (index .Langs "site")}}>{{range .Site.Now}}<li>{{mdi .}}</li>{{end}}</ul>
+</section>
+{{end}}
+
+{{if .Notes}}
+<section>
+  <div class="section-head">
+    <h2>{{t "Latest notes"}}</h2>
+    <a href="{{url "/notes/"}}">{{t "All notes →"}}</a>
+  </div>
+  <ul class="note-list">
+    {{range $i, $n := .Notes}}{{if lt $i 3}}
+    <li {{langattr $n.Lang}}><a href="{{$n.Path}}">{{$n.Title}}</a> <time class="muted" datetime="{{iso $n.Date}}">{{date $n.Date}}</time></li>
+    {{end}}{{end}}
+  </ul>
+</section>
+{{end}}
+{{end}}

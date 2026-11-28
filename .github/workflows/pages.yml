@@ -1,0 +1,67 @@
+# Checks every push/PR; builds and deploys to GitHub Pages from master.
+# Branches: feature → development (checked, not deployed) → master (deployed).
+name: Build and deploy
+
+on:
+  push:
+    branches: ["master", "development"]
+  pull_request:
+    branches: ["master", "development"]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays: refresh GitHub stats on the project cards
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: go vet
+        run: go vet ./...
+      - name: Tests (builds the site, checks internal links)
+        run: go test ./...
+
+  build:
+    needs: check
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/configure-pages@v6
+      - name: Build site
+        run: go run . build -out dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  # Separate job: deploy-pages can miss an artifact uploaded moments earlier in the
+  # same job (actions/deploy-pages#451).
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

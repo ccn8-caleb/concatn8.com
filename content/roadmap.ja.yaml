@@ -1,0 +1,48 @@
+# Japanese for roadmap.yaml. Lists are replaced whole; keep each status.
+# DRAFT translation: review before publishing.
+
+intro: |
+  目指している場所と、そのために取り組んでいることです。各プロジェクトの
+  ロードマップは、それぞれのプロジェクトページから集めています。
+
+goals:
+  - title: 今後 1〜2 年
+    body: |
+      東京、または日本国内で、プラットフォームエンジニアまたはクラウドエンジニアとして
+      正社員で働くことです。学ぶ意欲があり、難しい課題を解決するものをつくりたい人を
+      求めている会社で働きたいと考えています。小さなチームでも大きなチームでも、
+      リードとしても一メンバーとしても働いてきました。どちらの立場でも、自分たちが
+      つくるものに情熱を持ったチームでこそ、いちばん力を発揮できます。
+  - title: 長期的な目標
+    body: |
+      人の役に立つツールをつくり続けることです。公開している個人プロジェクトは無料で、
+      これからも無料のままです。販売することはありません。実用的な範囲で、フリー・
+      オープンソースソフトウェアを支持しています。
+
+# status: done | now | next | later
+personal:
+  - title: AWS Certified CloudOps Engineer – Associate（SOA-C03）
+    when: 2026年7月
+    status: done
+  - title: JLPT N2
+    when: 2026年12月
+    status: now
+    detail: |
+      読解はすでに N2 レベルに近づいています。いま伸ばしているのは話すことへの
+      自信で、Shaberi をつくった大きな理由でもあります。
+  - title: Go をさらに深く
+    when: 継続中
+    status: now
+    detail: |
+      Kintsugi のポータルと監査 CLI、Reibun の辞書ツール、そしてこのサイトなど、
+      自作ツールの多くを Go で書くようになりました。次は Kintsugi のインフラツールを
+      さらに Go で書いていきます。
+  - title: Certified Kubernetes Administrator（CKA）
+    when: 2027年第1四半期
+    status: next
+  - title: JLPT N1
+    when: N2 の後
+    status: later
+    detail: |
+      N2 と同じやり方で進めます。自分でつくったツールで勉強を続け、使いながら
+      ツールもさらに改良していきます。

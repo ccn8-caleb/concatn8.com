@@ -1,0 +1,40 @@
+{{define "content"}}
+{{with .Data}}
+<article class="prose-page g-{{.Group}} p-{{.Slug}}" {{langattr .Lang}}>
+  <p class="crumbs" {{langattr $.Lang}}><a href="{{url "/projects/"}}">{{t "Projects"}}</a> /</p>
+  {{if ne .Lang $.Lang}}<p class="lang-note" lang="{{$.Lang}}">{{t "This page is in English."}}</p>{{end}}
+  <h1>{{.Title}}</h1>
+  <p class="lede">{{mdi .Summary}}</p>
+  {{template "project-meta" .}}
+  <p class="actions">
+    {{if .URL}}<a class="btn primary" href="{{.URL}}">{{tf "Open %s" .Title}}</a>{{end}}
+    {{with .GH}}<a class="btn" href="{{.HTMLURL}}">{{t "Source on GitHub"}}</a>{{end}}
+    {{if and (not .GH) .Repo}}<a class="btn" href="https://github.com/{{.Repo}}">{{t "Source on GitHub"}}</a>{{end}}
+    {{if .RepoNote}}<span class="muted">{{.RepoNote}}</span>{{end}}
+  </p>
+
+  {{if .Why}}
+  <section class="why">
+    <h2>{{t "Why I built it"}}</h2>
+    {{md .Why}}
+  </section>
+  {{end}}
+
+  <div class="prose">{{.Body}}</div>
+
+  {{if .Stack}}
+  <section>
+    <h2>{{t "Stack"}}</h2>
+    {{template "tags" .Stack}}
+  </section>
+  {{end}}
+
+  {{if .Roadmap}}
+  <section>
+    <h2>{{t "Roadmap"}}</h2>
+    {{template "milestones" .Roadmap}}
+  </section>
+  {{end}}
+</article>
+{{end}}
+{{end}}
