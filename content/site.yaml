@@ -19,8 +19,10 @@ source_repo: ccn8-caleb/concatn8.com
 links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/calebmwallace/
+    icon: linkedin
   - label: GitHub
     url: https://github.com/ccn8-caleb
+    icon: github
 
 highlights:
   - value: SOA-C03

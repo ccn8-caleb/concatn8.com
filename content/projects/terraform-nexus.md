@@ -1,12 +1,14 @@
 ---
-title: terraform-nexus
+title: Terraform Nexus
 group: infrastructure
 order: 2
 status: Growing
 summary: Terraform templates for AWS, Azure and GCP, drawn from infrastructure I've built at work and in my own projects.
 repo: ccn8-caleb/terraform-nexus
-preview:  # no app to show; the repository page is the front page
-  url: https://github.com/ccn8-caleb/terraform-nexus
+brand:  # a template collection, not an app: show the tool it builds with
+  logo: /img/brands/terraform-onlight.png
+  logo_dark: /img/brands/terraform-ondark.png
+  alt: Terraform
 why: |
   A set of starting points for building with Terraform, based on work I've done in the
   past or am doing now.
