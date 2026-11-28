@@ -5,6 +5,8 @@ order: 2
 status: Growing
 summary: Terraform templates for AWS, Azure and GCP, drawn from infrastructure I've built at work and in my own projects.
 repo: ccn8-caleb/terraform-nexus
+preview:  # no app to show; the repository page is the front page
+  url: https://github.com/ccn8-caleb/terraform-nexus
 why: |
   A set of starting points for building with Terraform, based on work I've done in the
   past or am doing now.

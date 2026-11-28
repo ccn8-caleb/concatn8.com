@@ -12,6 +12,7 @@
     {{if and (not .GH) .Repo}}<a class="btn" href="https://github.com/{{.Repo}}">{{t "Source on GitHub"}}</a>{{end}}
     {{if .RepoNote}}<span class="muted">{{.RepoNote}}</span>{{end}}
   </p>
+  {{if .Shots}}<div class="mockup-hero">{{template "mockup" .}}</div>{{end}}
 
   {{if .Why}}
   <section class="why">

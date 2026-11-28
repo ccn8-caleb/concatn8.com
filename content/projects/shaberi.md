@@ -7,6 +7,8 @@ status: Live
 summary: Shadow everyday Japanese phrases and get scored on words, pitch accent and rhythm, with arcade mini-games to keep you speaking.
 url: https://shaberi.concatn8.com
 repo: ccn8-caleb/shaberi
+preview:
+  theme_key: shaberi_theme
 why: |
   Natural speaking practice is hard to get. We worry about making mistakes and
   embarrassing ourselves. Shaberi makes speaking Japanese more approachable, and the
