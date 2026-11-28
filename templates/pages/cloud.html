@@ -31,6 +31,14 @@
   {{end}}
 </section>
 
+{{if .Showcases.Items}}
+<section class="showcases">
+  <h2>{{t "Built from source"}}</h2>
+  <div class="lede" {{langattr (index .Langs "showcases")}}>{{md .Showcases.Intro}}</div>
+  {{range .Showcases.Items}}<div {{langattr (index $.Langs "showcases")}}>{{template "showcase" .}}</div>{{end}}
+</section>
+{{end}}
+
 <section>
   <h2>{{t "In public"}}</h2>
   <p class="muted">{{t "Infrastructure projects you can read the code for, or will be able to soon."}}</p>

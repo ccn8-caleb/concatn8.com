@@ -21,12 +21,13 @@ type Content struct {
 	Prefix string            // URL prefix: "" for English, "/ja" for Japanese
 	Langs  map[string]string // language each YAML file actually came in, by name
 
-	Site     Site
-	Cloud    Cloud
-	Roadmap  Roadmap
-	Projects []*Project
-	Notes    []*Note
-	Pages    []*Page
+	Site      Site
+	Cloud     Cloud
+	Roadmap   Roadmap
+	Showcases Showcases
+	Projects  []*Project
+	Notes     []*Note
+	Pages     []*Page
 }
 
 type Site struct {
@@ -218,10 +219,14 @@ func Load(root string, drafts bool, lang string) (*Content, error) {
 	prefix := prefixFor(lang)
 	c := &Content{Lang: lang, Prefix: prefix, Langs: map[string]string{}}
 	for name, dst := range map[string]any{
-		"site":    &c.Site,
-		"cloud":   &c.Cloud,
-		"roadmap": &c.Roadmap,
+		"site":      &c.Site,
+		"cloud":     &c.Cloud,
+		"roadmap":   &c.Roadmap,
+		"showcases": &c.Showcases,
 	} {
+		if name == "showcases" && !fileExists(filepath.Join(dir, name+".yaml")) {
+			continue // optional
+		}
 		if err := readYAML(filepath.Join(dir, name+".yaml"), dst); err != nil {
 			return nil, err
 		}
@@ -282,6 +287,9 @@ func Load(root string, drafts bool, lang string) (*Content, error) {
 		}
 		p.Shots = img("desktop") && img("mobile")
 		p.Dark = p.Shots && img("desktop-dark") && img("mobile-dark")
+	}
+	if err := c.Showcases.prepare(root, drafts); err != nil {
+		return nil, err
 	}
 	sort.SliceStable(c.Projects, func(i, j int) bool { return c.Projects[i].Order < c.Projects[j].Order })
 	sort.SliceStable(c.Notes, func(i, j int) bool { return c.Notes[i].Date.After(c.Notes[j].Date) })

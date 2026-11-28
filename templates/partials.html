@@ -69,3 +69,83 @@
 {{- else if eq . "linkedin"}}<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11A1.5 1.5 0 0 1 2.5 1ZM3.6 6.4v6.1h1.95V6.4Zm.98-3.2a1.13 1.13 0 1 0 0 2.26 1.13 1.13 0 0 0 0-2.26ZM7.1 6.4v6.1h1.95V9.5c0-.83.16-1.63 1.18-1.63 1.01 0 1.02.95 1.02 1.68v2.95h1.95V9.15c0-1.7-.37-3-2.33-3-.95 0-1.58.52-1.84.99V6.4Z"/></svg>
 {{- end}}
 {{- end}}
+
+{{/* ---- Showcases (Cloud page) ---- */}}
+{{define "showcase"}}
+<article class="showcase-block" id="sc-{{.ID}}">
+  <header class="showcase-head">
+    <h3>{{.Title}}{{if .Draft}} <span class="pill">{{t "draft"}}</span>{{end}}</h3>
+    {{md .Summary}}
+  </header>
+  {{if .Stack}}{{template "cfn" .}}{{end}}
+  {{if .Pipe}}{{template "pipeline" .}}{{end}}
+  <p class="showcase-foot">
+    <details class="source"><summary>{{if .Stack}}{{t "View the template"}}{{else}}{{t "View the workflow"}}{{end}} <span class="muted">· {{.File}}</span></summary><pre><code>{{.Code}}</code></pre></details>
+    {{if .Source}}<a class="btn" href="{{.Source}}">{{template "icon" "github"}}{{t "Source on GitHub"}}</a>{{end}}
+  </p>
+</article>
+{{end}}
+
+{{define "cfn"}}{{with .Stack}}
+<div class="cfn" data-duration="{{.Duration}}">
+  <div class="cfn-bar">
+    <button class="btn cfn-play" type="button" hidden>{{t "Replay the deploy"}}</button>
+    <span class="cfn-clock" aria-live="off">{{t "CREATE_COMPLETE"}} · {{dur .Duration}}</span>
+    <span class="cfn-note">{{tf "%d resources. Simulated from the template's dependencies and typical creation times." (len .Resources)}}</span>
+  </div>
+  <div class="graph-scroll">
+  <svg class="cfn-graph" viewBox="0 0 {{.Width}} {{.Height}}" width="{{.Width}}" height="{{.Height}}" style="max-width: {{.Width}}px" role="img" aria-label="{{tf "Dependency graph of %d resources" (len .Resources)}}">
+    <g class="edges">{{range .Edges}}<path d="{{.Path}}" data-from="{{.From}}" data-to="{{.To}}"/>{{end}}</g>
+    {{range .Resources}}<g class="res done" data-id="{{.ID}}" data-start="{{.Start}}" data-end="{{.End}}" tabindex="0" role="button" aria-label="{{.ID}}, {{.Type}}">
+      <title>{{.ID}} ({{.Type}})</title>
+      <rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" rx="9"/>
+      <circle class="dot" cx="{{add .X 16}}" cy="{{add .Y 23}}" r="5"/>
+      <text class="res-id" x="{{add .X 30}}" y="{{add .Y 20}}">{{.Label}}</text>
+      <text class="res-type" x="{{add .X 30}}" y="{{add .Y 36}}">{{.Short}}</text>
+    </g>{{end}}
+  </svg>
+  </div>
+  <div class="cfn-panels">
+    <ol class="cfn-events" aria-label="{{t "Stack events"}}">
+      {{range .Events}}<li data-t="{{.T}}" class="ev{{if eq .Status "CREATE_COMPLETE"}} ev-done{{end}}"><span class="ev-t">{{clock .T}}</span><span class="ev-id">{{.Resource}}</span><span class="ev-status">{{.Status}}</span></li>{{end}}
+    </ol>
+    <div class="cfn-detail">
+      <p class="cfn-hint">{{t "Select a resource to see its definition and what it waits for."}}</p>
+      {{range .Resources}}<div class="cfn-res" data-for="{{.ID}}" hidden>
+        <p><strong>{{.ID}}</strong> <span class="muted">{{.Type}}</span></p>
+        {{if .Deps}}<p class="muted">{{t "Waits for"}}: {{range $i, $d := .Deps}}{{if $i}}, {{end}}<code>{{$d}}</code>{{end}}</p>{{end}}
+        <pre><code>{{.YAML}}</code></pre>
+      </div>{{end}}
+    </div>
+  </div>
+</div>
+{{end}}{{end}}
+
+{{define "pipeline"}}{{with .Pipe}}
+<div class="pipe">
+  <p class="pipe-meta">
+    <span class="pill">{{.System}}</span>
+    {{with .Run}}<span>{{tf "Latest successful run on %s" $.Branch}}: <time datetime="{{iso .Created}}">{{date .Created}}</time> · {{dur .Seconds}}</span> <a href="{{.URL}}">{{t "View run"}}</a>{{end}}
+  </p>
+  <div class="graph-scroll">
+  <svg class="pipe-graph" viewBox="0 0 {{.Width}} {{.Height}}" width="{{.Width}}" height="{{.Height}}" style="max-width: {{.Width}}px" role="img" aria-label="{{tf "%s pipeline" .System}}">
+    {{$p := .}}
+    {{range $i, $t := .Triggers}}<g class="trig"><rect x="8" y="{{$p.TriggerY $i}}" width="236" height="24" rx="12"/><text x="22" y="{{add ($p.TriggerY $i) 16}}">{{$t}}</text></g>{{end}}
+    <g class="edges">{{range .Edges}}<path d="{{.Path}}"/>{{end}}</g>
+    {{range $c, $col := .Columns}}
+      {{with $col.Title}}<text class="col-title" x="{{(index $col.Jobs 0).X}}" y="14">{{.}}</text>{{end}}
+      {{range $col.Jobs}}<g class="job" style="--c: {{$c}}">
+        <rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" rx="10"/>
+        <circle class="dot{{if eq .Conclusion "success"}} ok{{end}}" cx="{{add .X 16}}" cy="{{add .Y 22}}" r="5"/>
+        <text class="job-name" x="{{add .X 30}}" y="{{add .Y 27}}">{{.Name}}</text>
+        {{if .Seconds}}<text class="job-time" x="{{add .X (add .W -12)}}" y="{{add .Y 27}}" text-anchor="end">{{dur .Seconds}}</text>{{end}}
+        {{$j := .}}
+        {{if .When}}<text class="job-when" x="{{add .X 30}}" y="{{add .Y 42}}">{{.When}}</text>{{end}}
+        {{range $i, $s := .Visible}}<text class="job-step" x="{{add $j.X 30}}" y="{{add ($j.StepY $i) (cond $j.When 8 0)}}">{{$s}}</text>{{end}}
+        {{if .More}}<text class="job-step muted-step" x="{{add $j.X 30}}" y="{{add ($j.StepY (len $j.Visible)) (cond $j.When 8 0)}}">{{tf "+%d more" .More}}</text>{{end}}
+      </g>{{end}}
+    {{end}}
+  </svg>
+  </div>
+</div>
+{{end}}{{end}}

@@ -58,6 +58,7 @@ func Build(opt Options) error {
 		return err
 	}
 	var gh map[string]*RepoInfo
+	var runs map[string]*WorkflowRun
 	var paths []string
 	var en *Content
 	for _, lang := range Languages {
@@ -71,6 +72,14 @@ func Build(opt Options) error {
 		}
 		for _, p := range c.Projects {
 			p.GH = gh[p.Repo]
+		}
+		if runs == nil {
+			runs = fetchRuns(runKeys(c), filepath.Join(opt.Root, ".cache", "github-runs.json"), opt.Offline)
+		}
+		for i := range c.Showcases.Items {
+			if sc := &c.Showcases.Items[i]; sc.Pipe != nil {
+				sc.Pipe.attachRun(runs[runKey(*sc)])
+			}
 		}
 		tpls, err := loadTemplates(filepath.Join(opt.Root, "templates"), lang)
 		if err != nil {
@@ -344,4 +353,22 @@ func writeXML(path string, v any) error {
 		return err
 	}
 	return writeFile(path, append([]byte(xml.Header), append(b, '\n')...))
+}
+
+func runKey(sc Showcase) string {
+	branch := sc.Branch
+	if branch == "" {
+		branch = "master"
+	}
+	return sc.Repo + "|" + filepath.Base(sc.File) + "|" + branch
+}
+
+func runKeys(c *Content) []string {
+	var keys []string
+	for _, sc := range c.Showcases.Items {
+		if sc.Pipe != nil && sc.Repo != "" && sc.Pipe.System == "GitHub Actions" {
+			keys = append(keys, runKey(sc))
+		}
+	}
+	return keys
 }

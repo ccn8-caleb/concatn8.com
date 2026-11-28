@@ -107,3 +107,17 @@ Projects that aren't apps show a `brand` instead of a mockup (it takes precedenc
       icon: /img/brands/aws-cloudformation.svg  # or a square icon with a label
       label: AWS CloudFormation
       wordmark: true                            # or this site's conca+n8 mark
+
+### Showcases (Cloud page)
+
+`content/showcases.yaml` lists visuals drawn from real source files:
+
+- `kind: cloudformation` parses a template's `!Ref` / `!GetAtt` / `!Sub` / `DependsOn`
+  references into a dependency graph, and replays a deploy in that order using
+  typical creation times per resource type (labelled as a simulation).
+- `kind: pipeline` draws a GitHub Actions workflow (columns by `needs`) or a GitLab CI
+  file (columns by stage) as a graph. With `repo:`, GitHub Actions jobs show timings
+  from the latest successful run (fetched at build time, cached in `.cache/`).
+
+Source files live in the repo (`content/showcases/`, or the workflow itself), so the
+tests and offline builds see them. `draft: true` keeps one out of production.

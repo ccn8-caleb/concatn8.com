@@ -58,6 +58,22 @@ var ui = map[string]map[string]string{
 		"Stack":                      "技術スタック",
 		"%s on a laptop and a phone": "ノートパソコンとスマートフォンで表示した %s",
 
+		// Showcases (Cloud page)
+		"Built from source": "ソースから描く",
+		"View the template": "テンプレートを見る",
+		"View the workflow": "ワークフローを見る",
+		"Replay the deploy": "デプロイを再生",
+		"CREATE_COMPLETE":   "CREATE_COMPLETE",
+		"%d resources. Simulated from the template's dependencies and typical creation times.": "リソース %d 個。テンプレートの依存関係と、各リソースの一般的な作成時間からシミュレーションしています。",
+		"Dependency graph of %d resources": "リソース %d 個の依存関係グラフ",
+		"Stack events":                     "スタックイベント",
+		"Select a resource to see its definition and what it waits for.": "リソースを選ぶと、定義と依存先が表示されます。",
+		"Waits for":                   "依存先",
+		"Latest successful run on %s": "%s の最新の成功した実行",
+		"View run":                    "実行を見る",
+		"%s pipeline":                 "%s のパイプライン",
+		"+%d more":                    "ほか %d 件",
+
 		// Roadmap
 		"Goals":    "目標",
 		"Learning": "学習",
@@ -128,6 +144,22 @@ func funcsFor(lang string) template.FuncMap {
 		"year": func() int { return time.Now().Year() },
 		// recent hides "Updated" on repos that have been quiet for a while.
 		"recent": func(d time.Time) bool { return time.Since(d) < 183*24*time.Hour },
+		"add":    func(a, b int) int { return a + b },
+		"cond": func(c string, a, b int) int {
+			if c != "" {
+				return a
+			}
+			return b
+		},
+		// dur is a short duration: "45s", "1m 45s".
+		"dur": func(s int) string {
+			if s < 60 {
+				return fmt.Sprintf("%ds", s)
+			}
+			return fmt.Sprintf("%dm %02ds", s/60, s%60)
+		},
+		// clock is elapsed time as m:ss, like a stack's event log.
+		"clock": func(s int) string { return fmt.Sprintf("%d:%02d", s/60, s%60) },
 		"host": func(u string) string {
 			u = strings.TrimPrefix(strings.TrimPrefix(u, "https://"), "http://")
 			return strings.TrimSuffix(u, "/")

@@ -1,0 +1,173 @@
+# DRAFT: a proposed extension of cloudformation-nexus/networking/VPC.yml, written
+# for review. It isn't in that repository yet; shown on the Cloud page only once
+# it is. It completes the four subnets VPC.yml plans, across two Availability
+# Zones, with public subnets, an internet gateway and a NAT gateway.
+AWSTemplateFormatVersion: 2010-09-09
+Description: Base VPC network with public and private subnets across two Availability Zones
+Metadata:
+  Authors: Caleb Wallace
+  Description: >-
+    Extends networking/VPC.yml. All six subnets come from one !Cidr split of the
+    VPC block (8 blocks of 256 addresses by default), so they never overlap.
+    Public subnets hold the NAT gateway and load balancers; the admin,
+    management, marketing and development subnets are private and reach the
+    internet through the NAT gateway.
+
+Parameters:
+  # Utility Parameters
+  VPCBaseCIDRblock:
+    Description: CIDR Block for Base VPC network
+    Type: String
+    Default: 10.0.0.0/16
+  VPCSubnetCIDRbits:
+    Description: Host bits per subnet (8 = 256 addresses, 251 usable)
+    Type: Number
+    Default: 8
+
+  # Tagging Parameters
+  VPCBaseNetworkName:
+    Description: Name of Base VPC network
+    Type: String
+    Default: net0
+
+Resources:
+  VPCBaseNetwork:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VPCBaseCIDRblock
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      Tags:
+        - Key: Name
+          Value: !Ref VPCBaseNetworkName
+
+  # Internet access
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  InternetGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      InternetGatewayId: !Ref InternetGateway
+
+  # Public subnets, one per Availability Zone
+  PublicSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      CidrBlock: !Select [0, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      MapPublicIpOnLaunch: true
+      Tags: [{ Key: Name, Value: !Sub "${VPCBaseNetworkName}-public-a" }]
+  PublicSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      CidrBlock: !Select [1, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      MapPublicIpOnLaunch: true
+      Tags: [{ Key: Name, Value: !Sub "${VPCBaseNetworkName}-public-b" }]
+
+  # Private subnets (the four VPC.yml plans), spread across both zones
+  VPCAdminSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      CidrBlock: !Select [2, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      Tags: [{ Key: Name, Value: admin-subnet }]
+  VPCManagementSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      CidrBlock: !Select [3, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      Tags: [{ Key: Name, Value: management-subnet }]
+  VPCMarketingSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      CidrBlock: !Select [4, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      Tags: [{ Key: Name, Value: marketing-subnet }]
+  VPCDevelopmentSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      CidrBlock: !Select [5, !Cidr [!GetAtt VPCBaseNetwork.CidrBlock, 8, !Ref VPCSubnetCIDRbits]]
+      Tags: [{ Key: Name, Value: development-subnet }]
+
+  # NAT gateway: private subnets reach the internet through it
+  NatGatewayEIP:
+    Type: AWS::EC2::EIP
+    DependsOn: InternetGatewayAttachment
+    Properties:
+      Domain: vpc
+  NatGateway:
+    Type: AWS::EC2::NatGateway
+    Properties:
+      AllocationId: !GetAtt NatGatewayEIP.AllocationId
+      SubnetId: !Ref PublicSubnetA
+
+  # Routing
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+  PublicDefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: InternetGatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  PublicSubnetARouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnetA
+      RouteTableId: !Ref PublicRouteTable
+  PublicSubnetBRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnetB
+      RouteTableId: !Ref PublicRouteTable
+
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPCBaseNetwork
+  PrivateDefaultRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId: !Ref PrivateRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      NatGatewayId: !Ref NatGateway
+  AdminSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref VPCAdminSubnet
+      RouteTableId: !Ref PrivateRouteTable
+  ManagementSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref VPCManagementSubnet
+      RouteTableId: !Ref PrivateRouteTable
+  MarketingSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref VPCMarketingSubnet
+      RouteTableId: !Ref PrivateRouteTable
+  DevelopmentSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref VPCDevelopmentSubnet
+      RouteTableId: !Ref PrivateRouteTable
+
+Outputs:
+  VPCBaseNetworkId:
+    Description: ID of the Base VPC network
+    Value: !Ref VPCBaseNetwork
+  PrivateSubnetIds:
+    Description: The four private subnets, comma-separated
+    Value: !Join [",", [!Ref VPCAdminSubnet, !Ref VPCManagementSubnet, !Ref VPCMarketingSubnet, !Ref VPCDevelopmentSubnet]]

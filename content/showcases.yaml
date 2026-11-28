@@ -1,0 +1,42 @@
+# Visual showcases on the Cloud page, each drawn from a real source file.
+#   kind: cloudformation  a template's dependency graph and a replay of its build
+#   kind: pipeline        a CI workflow (GitHub Actions or GitLab CI) as a graph
+# file is relative to the repository root; source links to the original.
+# draft: true keeps a showcase out of production builds (like notes and pages).
+
+intro: |
+  Infrastructure is easier to judge from the source than from a list of services.
+  These are drawn straight from the files: the templates I write and the pipelines
+  that ship them.
+
+items:
+  - id: vpc-network
+    kind: cloudformation
+    title: A VPC across two Availability Zones
+    summary: |
+      Public and private subnets, an internet gateway and a NAT gateway. The graph
+      shows what CloudFormation can build in parallel and what has to wait; the
+      replay steps through a deploy in that order.
+    file: content/showcases/vpc-network.yml
+    source: https://github.com/ccn8-caleb/cloudformation-nexus
+    draft: true # proposed extension of networking/VPC.yml; publish once it's in the repo
+
+  - id: vpc-base
+    kind: cloudformation
+    title: Base VPC template
+    summary: |
+      The starting point in cloudformation-nexus: a VPC and an admin subnet whose
+      CIDR block is carved from the VPC's with `!Cidr`.
+    file: content/showcases/vpc.yml
+    source: https://github.com/ccn8-caleb/cloudformation-nexus/blob/master/networking/VPC.yml
+
+  - id: site-pipeline
+    kind: pipeline
+    title: This site's pipeline
+    summary: |
+      GitHub Actions: every push runs formatting, vet and the tests; only `master`
+      builds and deploys to GitHub Pages. Timings are from the latest successful run.
+    file: .github/workflows/pages.yml
+    source: https://github.com/ccn8-caleb/concatn8.com/blob/master/.github/workflows/pages.yml
+    repo: ccn8-caleb/concatn8.com
+    branch: master
