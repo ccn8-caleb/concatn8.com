@@ -31,6 +31,7 @@ Set `GITHUB_TOKEN` (or `GH_TOKEN`) to avoid API rate limits; `-offline` uses the
 | `content/pages/*.md` | Free-form pages at `/<file name>/`; `nav: true` adds them to the header |
 | `templates/`, `static/` | Layout, styles, theme switch |
 | `diagrams/` | draw.io starting points for architecture diagrams |
+| `static/shared/concatn8-apps.js` | The concatn8 app picker used by Avalon, Reibun, Kanji Nexus and Shaberi (see below) |
 
 Unknown keys in content files fail the build, so typos don't disappear silently.
 Project cards pull language and last-push date from the GitHub API for public repos
@@ -38,6 +39,20 @@ Project cards pull language and last-push date from the GitHub API for public re
 
 **Deploy:** pushes to `master` build and deploy (`.github/workflows/pages.yml`);
 `development` and PRs run checks only. A weekly run refreshes the GitHub stats.
+
+### The shared app picker
+
+`static/shared/concatn8-apps.js` (served at `https://concatn8.com/shared/concatn8-apps.js`)
+is the app menu behind the C+8 badge in Avalon, Reibun, Kanji Nexus and Shaberi. The
+apps load it from here at runtime, so a change deployed to this site reaches all four
+within about ten minutes (GitHub Pages caching), without releasing the apps. Each app
+also bundles a copy, used until the hosted one loads and whenever it can't.
+
+To change it: edit the file here, bump `C8_REVISION`, deploy. Bump `C8_PICKER_API` only
+when the way apps call it changes (its options or returned handle); apps ignore a
+hosted copy whose API differs from their own, so a breaking change only takes effect
+as each app is released with it. Copy the file into the apps'
+`site/js/core/concatn8-apps.js` at their next releases to refresh their fallback.
 
 ### Translating (日本語)
 
