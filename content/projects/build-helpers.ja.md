@@ -1,5 +1,4 @@
 ---
-# DRAFT translation: review before publishing.
 summary: "CI/CD のヘルパーをまとめた Go 製の単一バイナリ `bh`。Terraform の plan チェック、レジストリへのログインとイメージのプッシュ、GitLab CI や GitHub Actions からの Amazon ECS・Azure Container Apps・Kubernetes へのコンテナリリースを扱います。"
 why: |
   パイプラインには、どのプロジェクトにもコピーされ、誰もテストしない壊れやすい
