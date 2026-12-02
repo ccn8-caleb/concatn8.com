@@ -1,7 +1,7 @@
 ---
 title: Terraform Nexus
 group: infrastructure
-order: 2
+order: 3
 status: Growing
 summary: Terraform templates for AWS, Azure and GCP, drawn from infrastructure I've built at work and in my own projects.
 repo: ccn8-caleb/terraform-nexus

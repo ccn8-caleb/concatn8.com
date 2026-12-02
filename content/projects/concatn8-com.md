@@ -1,7 +1,7 @@
 ---
 title: concatn8.com
 group: infrastructure
-order: 4
+order: 5
 status: Live
 summary: This site, built by a small static site generator in Go and deployed to GitHub Pages by GitHub Actions.
 repo: ccn8-caleb/concatn8.com

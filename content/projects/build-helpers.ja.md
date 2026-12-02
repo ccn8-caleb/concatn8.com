@@ -1,0 +1,24 @@
+---
+summary: "CI/CD のヘルパーをまとめた Go 製の単一バイナリ `bh`。Terraform の plan チェック、レジストリへのログインとイメージのプッシュ、GitLab CI や GitHub Actions からの Amazon ECS・Azure Container Apps・Kubernetes へのコンテナリリースを扱います。"
+why: |
+  パイプラインには、どのプロジェクトにもコピーされ、誰もテストしない壊れやすい
+  シェルスクリプトが溜まりがちです。前職でのビルドツールの仕事が、今回の `bh` の
+  土台になっています。その仕事を見直し、Go で作り直してオープンに公開しました。
+  テストされたコード、わかりやすい出力、一貫した終了コードを備え、チームが使う
+  CI システムを選びません。
+roadmap:
+  - title: Amazon ECS と Azure Container Apps への bh release
+    when: 0.1.4–0.1.5
+    status: done
+  - title: AKS・EKS・任意の kubeconfig コンテキストへの Kubernetes デプロイ
+    when: 0.1.6
+    status: now
+  - title: Terraform による検証用環境と、実クラウドに対するエンドツーエンドテスト
+    when: 0.1.7
+    status: now
+    detail: |
+      すべてのリリース先を備えた短期間だけの AWS・Azure 環境をテストが構築・削除し、
+      認証情報は実行ごとに OIDC または OpenBao から発行します。
+  - title: すぐに使えるパイプラインテンプレート（GitHub の composite action と GitLab CI コンポーネント）
+    status: later
+---
