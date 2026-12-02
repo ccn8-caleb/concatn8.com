@@ -1,0 +1,64 @@
+---
+title: build-helpers
+group: infrastructure
+order: 2
+summary: "`bh`, one Go binary of CI/CD helpers: Terraform plan gates, registry logins and image pushes, and container releases to Amazon ECS, Azure Container Apps and Kubernetes from GitLab CI or GitHub Actions."
+url: https://build-docs.concatn8.com
+repo: ccn8-caleb/build-helpers
+brand:  # a command-line tool: show its docs site's powerline header instead of a screenshot
+  logo: /img/brands/build-helpers-onlight.svg
+  logo_dark: /img/brands/build-helpers-ondark.svg
+  alt: build-helpers (bh)
+  wide: true
+why: |
+  Pipelines tend to collect fragile shell snippets that every project copies and nobody
+  tests. The build tooling I worked on at a previous employer informed this latest
+  iteration: I've revisited and revised that build work in Go, in the open, as tested
+  code with clear output and consistent exit codes, for whichever CI system a team
+  happens to use.
+stack: [Go, Cobra, Docker, Amazon ECR, Amazon ECS, Azure Container Registry, Azure Container Apps, Kubernetes, Terraform, GitLab CI, GitHub Actions]
+roadmap:
+  - title: bh release on Amazon ECS and Azure Container Apps
+    when: 0.1.4–0.1.5
+    status: done
+  - title: Kubernetes deploys on AKS, EKS or any kubeconfig context
+    when: 0.1.6
+    status: now
+  - title: Reference environments in Terraform and end-to-end tests against real clouds
+    when: 0.1.7
+    status: now
+    detail: Short-lived AWS and Azure environments with every release target, built and torn down by the tests, with credentials issued per run through OIDC or OpenBao.
+  - title: Ready-made pipeline templates (a GitHub composite action and a GitLab CI component)
+    status: later
+---
+
+`bh` groups its helpers by the tool they work with, and every command shares the same
+`--help` text, shell completion and exit codes (`0` passed, `1` found a problem,
+`2` bad usage). Documentation, including a command reference generated from the code,
+is at [build-docs.concatn8.com](https://build-docs.concatn8.com).
+
+| Group | What it's for |
+| --- | --- |
+| `bh terraform` | Formatting and validation checks, plan summaries for pull requests, a "no destroys" gate |
+| `bh github` | Step outputs, job summaries and pull request comments that update in place |
+| `bh kubernetes` | Deploys and scaling, waiting on rollouts in parallel, AKS and EKS credentials, flagging `:latest` and unpinned images |
+| `bh docker` | Registry login on AWS, Azure, Google Cloud or anywhere else; tags every job agrees on; pushes |
+| `bh ecs` / `bh aca` | Deploy an image to an ECS service or a Container App, wait for it, and show why it failed |
+| `bh release` | A whole container release (push, deploy, clean up) configured once through pipeline variables |
+| `bh static` | Versioned asset URLs and a service worker precache for static PWAs |
+
+**One release, any pipeline.** `bh release` carries over what I learned building
+release tooling at a previous employer, revised in Go. Pipeline variables are the
+interface: set the registry, the image and the service, and `bh` works out the cloud
+and the target from them. It reads branch, commit and
+pipeline number from GitLab CI or GitHub Actions alike, and a canary mode deploys to a
+pre-environment and scales it back down if the release fails.
+
+**Failures that explain themselves.** A deploy doesn't just time out. When ECS tasks
+stop, `bh ecs deploy` prints why; when a Container App revision fails, `bh aca` prints
+its system logs; when a pod can't pull its image or keeps crashing, `bh kubernetes
+deploy` fails at once with the container's last log lines.
+
+**Released in small steps.** Each feature ships as its own patch release with a
+changelog entry (a test fails the build without one), and design decisions are recorded
+in the repository alongside the code.

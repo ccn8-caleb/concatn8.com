@@ -54,10 +54,10 @@
 {{end}}
 
 {{/* A project's brand where a mockup doesn't fit (template collections, this site). */}}
-{{define "brand"}}{{with .Brand}}
+{{define "brand"}}{{with .Brand}}{{$wide := .Wide}}
 <figure class="showcase brand-show" role="img" aria-label="{{if .Label}}{{.Label}}{{else if .Alt}}{{.Alt}}{{else}}concatn8{{end}}">
-  {{- if .Logo}}<img class="brand-logo{{if .LogoDark}} only-light{{end}}" src="{{.Logo}}" alt="" loading="lazy" decoding="async">{{end}}
-  {{- with .LogoDark}}<img class="brand-logo only-dark" src="{{.}}" alt="" loading="lazy" decoding="async">{{end}}
+  {{- if .Logo}}<img class="brand-logo{{if .Wide}} wide{{end}}{{if .LogoDark}} only-light{{end}}" src="{{.Logo}}" alt="" loading="lazy" decoding="async">{{end}}
+  {{- with .LogoDark}}<img class="brand-logo{{if $wide}} wide{{end}} only-dark" src="{{.}}" alt="" loading="lazy" decoding="async">{{end}}
   {{- if .Icon}}<span class="brand-lockup"><img class="brand-icon" src="{{.Icon}}" alt="" loading="lazy" decoding="async"><span class="brand-label" lang="en">{{.Label}}</span></span>{{end}}
   {{- if .Wordmark}}<span class="brand-wordmark" lang="en">conca<span class="plus">+</span>n8</span>{{end}}
 </figure>

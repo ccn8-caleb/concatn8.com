@@ -111,6 +111,7 @@ type Brand struct {
 	Icon     string `yaml:"icon"`      // a square service icon, shown with Label
 	Label    string `yaml:"label"`     // product name next to Icon
 	Alt      string `yaml:"alt"`       // what the logo says, when there's no Label
+	Wide     bool   `yaml:"wide"`      // a long, thin logo: shown wider so its text stays legible
 	Wordmark bool   `yaml:"wordmark"`  // the site's own conca+n8 mark
 }
 
