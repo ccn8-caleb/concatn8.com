@@ -1,7 +1,7 @@
 ---
 title: CloudFormation Nexus
 group: infrastructure
-order: 3
+order: 4
 status: Growing
 summary: AWS CloudFormation templates, starting with networking, drawn from infrastructure I've built.
 repo: ccn8-caleb/cloudformation-nexus

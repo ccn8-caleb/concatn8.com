@@ -529,6 +529,7 @@ main section > h2::after, .section-head h2::after {
 /* Brand showcase: a centered logo where a mockup doesn't fit. */
 .brand-show { display: grid; place-items: center; }
 .brand-logo { width: 56cqw; height: auto; }
+.brand-logo.wide { width: 80cqw; }
 .brand-lockup { display: flex; align-items: center; gap: 3.5cqw; }
 .brand-icon { width: 15cqw; height: 15cqw; border-radius: 2.4cqw; box-shadow: 0 2cqw 4cqw -2cqw rgb(0 0 0 / 0.35); }
 .brand-label { font: 600 6.2cqw/1.1 var(--font); letter-spacing: -0.02em; color: var(--text); }
