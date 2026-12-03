@@ -4,7 +4,7 @@ summary: Why AI is useful, how I use it in practice, and where its limits are.
 nav: true
 nav_label: AI
 order: 1
-draft: true   # first draft from PHILOSOPHY.md; stories still waiting on .local/QUESTIONNAIRE.md §4
+draft: true
 ---
 
 I build most of my projects with AI coding assistants. This page explains why, how
