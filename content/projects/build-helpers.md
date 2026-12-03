@@ -23,11 +23,18 @@ roadmap:
     status: done
   - title: Kubernetes deploys on AKS, EKS or any kubeconfig context
     when: 0.1.6
-    status: now
+    status: done
   - title: Reference environments in Terraform and end-to-end tests against real clouds
     when: 0.1.7
-    status: now
+    status: done
     detail: Short-lived AWS and Azure environments with every release target, built and torn down by the tests, with credentials issued per run through OIDC or OpenBao.
+  - title: Every release target passing on real clouds, with Container Apps failures that explain themselves
+    when: 0.1.8
+    status: done
+    detail: The first Azure runs found three bugs in how Container Apps failures were reported. Fixed, and verified on Azure before release.
+  - title: Catch a bad image on Container Apps within a minute, not ten
+    when: 0.1.10
+    status: next
   - title: Ready-made pipeline templates (a GitHub composite action and a GitLab CI component)
     status: later
 ---
@@ -55,9 +62,16 @@ pipeline number from GitLab CI or GitHub Actions alike, and a canary mode deploy
 pre-environment and scales it back down if the release fails.
 
 **Failures that explain themselves.** A deploy doesn't just time out. When ECS tasks
-stop, `bh ecs deploy` prints why; when a Container App revision fails, `bh aca` prints
-its system logs; when a pod can't pull its image or keeps crashing, `bh kubernetes
-deploy` fails at once with the container's last log lines.
+stop, `bh ecs deploy` prints why; when Azure gives up on a Container App revision,
+`bh aca` fails and prints its system logs; when a pod can't pull its image or keeps
+crashing, `bh kubernetes deploy` fails at once with the container's last log lines.
+
+**Tested against real clouds.** End-to-end tests build short-lived environments in
+Terraform, run five release scenarios (a good canary, a good deploy, a missing image, a
+crashing container and the cleanup) and always tear everything down. `bh release`
+passes them on Amazon ECS, Amazon EKS, Azure Kubernetes Service and Azure Container
+Apps. The first Azure runs found real bugs, which were fixed and verified on Azure
+before the release went out.
 
 **Released in small steps.** Each feature ships as its own patch release with a
 changelog entry (a test fails the build without one), and design decisions are recorded

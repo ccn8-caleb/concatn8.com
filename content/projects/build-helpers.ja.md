@@ -12,13 +12,22 @@ roadmap:
     status: done
   - title: AKS・EKS・任意の kubeconfig コンテキストへの Kubernetes デプロイ
     when: 0.1.6
-    status: now
+    status: done
   - title: Terraform による検証用環境と、実クラウドに対するエンドツーエンドテスト
     when: 0.1.7
-    status: now
+    status: done
     detail: |
       すべてのリリース先を備えた短期間だけの AWS・Azure 環境をテストが構築・削除し、
       認証情報は実行ごとに OIDC または OpenBao から発行します。
+  - title: すべてのリリース先が実クラウドでのテストに合格し、Container Apps の失敗も原因を表示
+    when: 0.1.8
+    status: done
+    detail: |
+      最初の Azure での実行で、Container Apps の失敗の報告に関するバグが 3 つ
+      見つかりました。修正し、リリース前に Azure で動作を確認しています。
+  - title: Container Apps で壊れたイメージを 10 分ではなく 1 分以内に検出
+    when: 0.1.10
+    status: next
   - title: すぐに使えるパイプラインテンプレート（GitHub の composite action と GitLab CI コンポーネント）
     status: later
 ---
