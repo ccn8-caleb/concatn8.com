@@ -16,17 +16,17 @@ certifications:
   - code: SOA-C02
     name: AWS Certified SysOps Administrator – Associate
     issuer: Amazon Web Services
-    earned: ""          # TODO year (same as cloud.yaml)
+    earned: 2023年2月
     current: false
   - code: AZ-104
     name: Microsoft Certified – Azure Administrator Associate
     issuer: Microsoft
-    earned: ""          # TODO year (same as cloud.yaml)
+    earned: 2025年2月
     current: false
 
 experience:
-  - role: クラウドエンジニア（プロジェクトリード）    # TODO confirm, as in cloud.yaml
-    context: 中規模 SaaS 企業 · 少人数のクラウドエンジニアリングチーム
+  - role: DevOps エンジニア・プロジェクトリード
+    context: 中規模 SaaS 企業（米国）· 少人数のクラウドエンジニアリングチーム
     summary: |
       AWS と Azure にまたがるさまざまなインフラプロジェクトをリードしました。プロダクトが
       稼働するコンテナプラットフォームから、そこへデプロイするパイプラインまでを

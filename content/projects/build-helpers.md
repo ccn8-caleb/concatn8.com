@@ -32,8 +32,10 @@ roadmap:
     when: 0.1.8
     status: done
     detail: The first Azure runs found three bugs in how Container Apps failures were reported. Fixed, and verified on Azure before release.
-  - title: Catch a bad image on Container Apps within a minute, not ten
+  - title: Every command tested end to end against fake cloud CLIs, with an 85% coverage floor in CI
     when: 0.1.10
+    status: done
+  - title: Catch a bad image on Container Apps within a minute, not ten
     status: next
   - title: Ready-made pipeline templates (a GitHub composite action and a GitLab CI component)
     status: later
