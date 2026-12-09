@@ -57,15 +57,18 @@ as each app is released with it. Copy the file into the apps'
 ### The GitHub profile
 
 The profile README at [github.com/ccn8-caleb](https://github.com/ccn8-caleb) (repository
-`ccn8-caleb/ccn8-caleb`) is generated from this site's English content, so it reads as
-the site's front page. It has:
+`ccn8-caleb/ccn8-caleb`) is generated from this site's English content. It's a short
+landing page, not a second portfolio: it sends visitors from GitHub to the site, and
+visitors from the site to the repositories. It has:
 
-- the name, title and tagline
-- the intro and the availability status
+- the banner: title, name and tagline
+- the availability status
+- buttons into the portfolio, the cloud page and LinkedIn
 - the highlights
-- each project group, with a card per project linking to its page here
+- each project group as a compact list, one chip per project, linking to its repository
+  (or to its page here while the repository isn't public)
 
-After changing `content/site.yaml` or a project's title, summary or status, regenerate it
+After changing `content/site.yaml` or a project's title, repository or status, regenerate it
 and commit the result in the profile repository:
 
 ```sh

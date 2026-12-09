@@ -12,7 +12,8 @@ import (
 )
 
 // TestRender builds the profile from the real content: every project in a
-// group gets a card linking to its page, every image the README uses is
+// group gets a chip linking to its repository (or its page here when it has
+// no public one), every image the README uses is
 // rendered in both themes, and every image is well-formed SVG with its text
 // drawn as outlines and an accessible name.
 func TestRender(t *testing.T) {
@@ -31,8 +32,12 @@ func TestRender(t *testing.T) {
 	base := strings.TrimSuffix(c.Site.BaseURL, "/")
 	for _, g := range c.Site.Groups {
 		for _, p := range c.ProjectsIn(g.ID) {
-			if !strings.Contains(readme, `href="`+base+p.Path()+`"`) {
-				t.Errorf("README has no card linking to %s%s", base, p.Path())
+			want := base + p.Path()
+			if p.Repo != "" {
+				want = "https://github.com/" + p.Repo
+			}
+			if !strings.Contains(readme, `href="`+want+`"`) {
+				t.Errorf("README has no link to %s for %s", want, p.Title)
 			}
 		}
 	}

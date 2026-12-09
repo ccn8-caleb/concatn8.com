@@ -236,83 +236,53 @@ func highlights(fs *fonts, t theme, hs []highlight) (string, error) {
 	return c.String(), nil
 }
 
-// heading is a section title with the site's short gradient underline.
-func heading(fs *fonts, t theme, title string) (string, error) {
-	s := style{fs.display, fs.fallback, 20, -0.02}
-	c := &canvas{w: width, h: 46, title: title}
+// label is a group's name in the site's .label style: small mono capitals,
+// with the gradient underline.
+func label(fs *fonts, t theme, title string) (string, error) {
+	s := style{fs.mono, fs.fallback, 12.5, 0.06}
+	c := &canvas{w: width, h: 30, title: title}
 	c.rainbow(t, "rule")
-	if err := c.text(s, title, 0, 26, t.text); err != nil {
+	if err := c.text(s, strings.ToUpper(title), 0, 16, t.muted); err != nil {
 		return "", err
 	}
-	c.add(`<rect y="38" width="40" height="3" rx="1.5" fill="url(#rule)"/>`)
+	c.add(`<rect y="24" width="32" height="2.5" rx="1.25" fill="url(#rule)"/>`)
 	return c.String(), nil
 }
 
-// card is one project, half the README's width.
-type card struct {
-	title, summary, status, foot string
-	tint                         func(theme) tint
+// chip is one project in the repository list: its name and where it lives,
+// with the group's stripe on the left and its status on the right.
+type chip struct {
+	title, where, status string
+	tint                 func(theme) tint
 }
 
-const cardWidth = width/2 - 6
+// Chips sit two to a row.
+const chipWidth = width/2 - 6
 
-// cardLayout wraps every card's summary, so all cards share one height.
-func cardLayout(fs *fonts, cs []card) ([][]string, float64, error) {
-	sum := style{fs.body, fs.fallback, 15, 0}
-	out := make([][]string, len(cs))
-	most := 0
-	for i, c := range cs {
-		l, err := sum.wrap(c.summary, cardWidth-2*22)
-		if err != nil {
-			return nil, 0, err
-		}
-		out[i] = l
-		most = max(most, len(l))
-	}
-	return out, 24 + 22 + 16 + float64(most)*23 + 18 + 24 + 22, nil
-}
-
-func projectCard(fs *fonts, t theme, cd card, lines []string, h float64) (string, error) {
-	const pad = 22.0
-	ttl := style{fs.display, fs.fallback, 17, -0.01}
-	sum := style{fs.body, fs.fallback, 15, 0}
-	pill := style{fs.strong, fs.fallback, 12.5, 0}
-	foot := style{fs.body, fs.fallback, 13, 0}
-	tn := cd.tint(t)
-
-	c := &canvas{w: cardWidth, h: h, title: cd.title + ": " + cd.summary}
-	c.def(`<clipPath id="round"><rect width="%s" height="%s" rx="12"/></clipPath>`, num(c.w), num(c.h))
-	c.add(`<g clip-path="url(#round)"><rect width="%s" height="%s" fill="%s"/><rect width="%s" height="3" fill="%s"/></g>`,
-		num(c.w), num(c.h), t.surface, num(c.w), tn.bright)
-	c.add(`<rect x="0.5" y="0.5" width="%s" height="%s" rx="11.5" fill="none" stroke="%s"/>`, num(c.w-1), num(c.h-1), t.line)
-
-	y := pad + 22
-	if err := c.text(ttl, cd.title, pad, y, t.text); err != nil {
+func projectChip(fs *fonts, t theme, ch chip) (string, error) {
+	name := style{fs.display, fs.fallback, 15, -0.01}
+	where := style{fs.body, fs.fallback, 13, 0}
+	pill := style{fs.strong, fs.fallback, 12, 0}
+	tn := ch.tint(t)
+	c := &canvas{w: chipWidth, h: 62, title: ch.title + " (" + ch.where + ")"}
+	c.def(`<clipPath id="round"><rect width="%s" height="%s" rx="10"/></clipPath>`, num(c.w), num(c.h))
+	c.add(`<g clip-path="url(#round)"><rect width="%s" height="%s" fill="%s"/><rect width="4" height="%s" fill="%s"/></g>`,
+		num(c.w), num(c.h), t.surface, num(c.h), tn.bright)
+	c.add(`<rect x="0.5" y="0.5" width="%s" height="%s" rx="9.5" fill="none" stroke="%s"/>`, num(c.w-1), num(c.h-1), t.line)
+	if err := c.text(name, ch.title, 20, 27, t.text); err != nil {
 		return "", err
 	}
-	y += 16
-	for _, l := range lines {
-		y += 23
-		if err := c.text(sum, l, pad, y, t.text); err != nil {
-			return "", err
-		}
+	if err := c.text(where, ch.where, 20, 46, t.muted); err != nil {
+		return "", err
 	}
-	// Status pill and footer text, on the card's bottom line.
-	base := h - pad - 4
-	x := pad
-	if cd.status != "" {
-		w, err := pill.width(cd.status)
+	if ch.status != "" {
+		w, err := pill.width(ch.status)
 		if err != nil {
 			return "", err
 		}
-		c.add(`<rect x="%s" y="%s" width="%s" height="22" rx="11" fill="%s"/>`, num(x), num(base-15.5), num(w+20), tn.soft)
-		if err := c.text(pill, cd.status, x+10, base, tn.fg); err != nil {
-			return "", err
-		}
-		x += w + 20 + 12
-	}
-	if cd.foot != "" {
-		if err := c.text(foot, cd.foot, x, base, t.muted); err != nil {
+		x := c.w - 16 - (w + 18)
+		c.add(`<rect x="%s" y="20" width="%s" height="22" rx="11" fill="%s"/>`, num(x), num(w+18), tn.soft)
+		if err := c.text(pill, ch.status, x+9, 35.5, tn.fg); err != nil {
 			return "", err
 		}
 	}

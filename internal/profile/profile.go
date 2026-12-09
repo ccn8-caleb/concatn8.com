@@ -1,17 +1,17 @@
 // Package profile renders the GitHub profile README (github.com/ccn8-caleb)
-// from the site's content, so the profile reads as the site's front page:
-// the same name, tagline, highlights and project groups, drawn in the
-// site's palette and fonts.
+// from the site's content. It's a landing page, not a second portfolio: the
+// site's banner, availability and highlights, a way into the portfolio, and
+// a compact list of the projects that leads to their repositories, drawn in
+// the site's palette and fonts.
 //
 // GitHub shows a profile README without CSS or web fonts, so everything
 // styled is an SVG image (light and dark, picked by <picture>), with the text
-// as outlines. Each image links to its page on the site.
+// as outlines.
 package profile
 
 import (
 	"fmt"
 	"html"
-	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
@@ -58,10 +58,8 @@ func Render(c *site.Content) (Files, error) {
 	}
 	w("<a href=\"%s/\">%s</a>\n\n", base, picture("hero", s.Name+", "+eyebrow+". "+plain(s.Tagline), ` width="100%"`))
 
-	w("%s\n\n", strings.TrimSpace(s.Intro))
-
-	// Availability and the hero's buttons. GitHub is where this is shown,
-	// so its button points to the site instead.
+	// Availability, and buttons into the portfolio. GitHub is where this
+	// is shown, so the site's GitHub button becomes the portfolio's.
 	linkedIn := ""
 	for _, l := range s.Links {
 		if l.Icon == "linkedin" {
@@ -82,8 +80,8 @@ func Render(c *site.Content) (Files, error) {
 		name, label, href string
 		primary           bool
 	}{
-		{"button-cloud", "See my cloud work", base + "/cloud/", true},
-		{"button-site", "concatn8.com", base + "/", false},
+		{"button-portfolio", "View the portfolio", base + "/", true},
+		{"button-cloud", "See my cloud work", base + "/cloud/", false},
 		{"button-linkedin", "LinkedIn", linkedIn, false},
 	} {
 		if err := image(b.name, func(t theme) (string, error) { return button(fs, t, b.label, b.primary) }); err != nil {
@@ -109,62 +107,39 @@ func Render(c *site.Content) (Files, error) {
 		w("<a href=\"%s/\">%s</a>\n\n", base, picture("highlights", strings.Join(alt, "; "), ` width="100%"`))
 	}
 
-	// Project groups: a heading, the blurb, and a card per project.
+	// Projects, by the site's groups: a chip each, leading to the
+	// repository (or to the project's page when there's no public one).
 	for _, g := range s.Groups {
 		ps := c.ProjectsIn(g.ID)
 		if len(ps) == 0 {
 			continue
 		}
-		if err := image("heading-"+g.ID, func(t theme) (string, error) { return heading(fs, t, g.Title) }); err != nil {
+		if err := image("label-"+g.ID, func(t theme) (string, error) { return label(fs, t, g.Title) }); err != nil {
 			return nil, err
 		}
-		w("<a href=\"%s/projects/\">%s</a>\n\n", base, picture("heading-"+g.ID, g.Title, ` width="100%"`))
-		w("%s\n\n", strings.TrimSpace(g.Blurb))
-
-		cards := make([]card, len(ps))
-		for i, p := range ps {
-			group, slug := p.Group, p.Slug
-			cards[i] = card{
-				title:   p.Title,
-				summary: plain(p.Summary),
-				status:  p.Status,
-				foot:    foot(p),
-				tint:    func(t theme) tint { return t.tint(group, slug) },
-			}
-		}
-		lines, h, err := cardLayout(fs, cards)
-		if err != nil {
-			return nil, err
-		}
+		w("%s\n\n", picture("label-"+g.ID, g.Title, ` width="100%"`))
 		w("<p>\n")
-		for i, p := range ps {
-			name := "card-" + p.Slug
-			if err := image(name, func(t theme) (string, error) { return projectCard(fs, t, cards[i], lines[i], h) }); err != nil {
+		for _, p := range ps {
+			group, slug := p.Group, p.Slug
+			href := base + p.Path()
+			where := strings.TrimPrefix(strings.TrimPrefix(href, "https://"), "http://")
+			if p.Repo != "" {
+				href, where = "https://github.com/"+p.Repo, p.Repo
+			}
+			ch := chip{title: p.Title, where: where, status: p.Status,
+				tint: func(t theme) tint { return t.tint(group, slug) }}
+			name := "project-" + p.Slug
+			if err := image(name, func(t theme) (string, error) { return projectChip(fs, t, ch) }); err != nil {
 				return nil, err
 			}
-			w("  <a href=\"%s%s\">%s</a>\n", base, p.Path(), picture(name, p.Title+": "+plain(p.Summary), ` width="49%"`))
+			w("  <a href=\"%s\">%s</a>\n", href, picture(name, p.Title+": "+plain(p.Summary), ` width="49%"`))
 		}
 		w("</p>\n\n")
 	}
 
-	w("<p><a href=\"%s/\">More on concatn8.com: cloud work, roadmap and notes →</a></p>\n", base)
+	w("<p><a href=\"%s/\">The full story, case studies and roadmap are on concatn8.com →</a></p>\n", base)
 	files["README.md"] = readme.String()
 	return files, nil
-}
-
-// foot is a card's bottom-line text: where the project lives.
-func foot(p *site.Project) string {
-	switch {
-	case p.URL != "":
-		if u, err := url.Parse(p.URL); err == nil && u.Host != "" {
-			return u.Host
-		}
-		return p.URL
-	case p.Repo != "":
-		return "github.com/" + p.Repo
-	default:
-		return plain(p.RepoNote)
-	}
 }
 
 // picture is an image in both themes: GitHub picks the dark one when the
