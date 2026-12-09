@@ -1,0 +1,54 @@
+---
+title: infra-nexus
+group: infrastructure
+order: 3
+status: Growing
+summary: Reference infrastructure, tested in CI. Terraform modules for AWS, the AWS and Azure environments built from them, and the Kubernetes layer that runs on those clusters.
+repo: ccn8-caleb/infra-nexus
+brand:  # reference infrastructure, not an app: show the tool it builds with
+  logo: /img/brands/terraform-onlight.png
+  logo_dark: /img/brands/terraform-ondark.png
+  alt: Terraform
+why: |
+  I wanted one public place where a reviewer can follow the whole path from network to
+  cluster to workload, with every piece tested. It replaces my older Terraform and
+  CloudFormation template collections. Only infrastructure lives here. The deploy and
+  release mechanics live in build-helpers, which applies these environments to real
+  clouds in its end-to-end tests.
+stack: [Terraform, AWS, Azure, Kubernetes, kind, GitHub Actions]
+roadmap:
+  - title: Modules for an AWS network, ECS Fargate, EKS and a GitHub OIDC role
+    when: 0.1.0
+    status: done
+  - title: The AWS and Azure environments behind build-helpers' end-to-end tests
+    when: 0.1.0
+    status: done
+    detail: ECS, EKS, Container Apps and AKS, plus the one-time GitHub OIDC identities, so CI holds no cloud keys.
+  - title: Versioned releases, with tests enforced in every Terraform directory
+    when: 0.1.0
+    status: done
+  - title: Kustomize overlays for kind, EKS and AKS
+    status: next
+  - title: Cluster add-ons (ingress, cert-manager, external-secrets on workload identity)
+    status: next
+  - title: GitOps and admission policy
+    status: later
+---
+
+- **Modules:** reusable Terraform for AWS. There's a VPC with public subnets and no NAT
+  gateway, an ECS Fargate cluster whose services a deploy tool updates, an EKS cluster
+  with access entries, and an IAM role that GitHub Actions assumes without stored keys.
+  Each module's README reference is generated from its code, so the two can't drift
+  apart.
+- **Environments:** complete root configurations built from those modules. The first
+  one is the set of AWS and Azure targets (ECS, EKS, Container Apps, AKS) that the
+  end-to-end tests of [build-helpers](/projects/build-helpers/) deploy to.
+- **Kubernetes:** a reference workload under the restricted Pod Security standard. It
+  runs as non-root on a read-only filesystem, with its image pinned by digest, probes, a
+  PodDisruptionBudget and zero-downtime rollouts. CI applies it to a throwaway kind
+  cluster on every push and smoke-tests it through its Service.
+
+**Tests:** 28 plan-only `terraform test` runs with mock providers cover all 8 Terraform
+directories, and every input validation rule has a test that triggers it. CI fails when a
+directory or rule loses its tests. Releases are tagged (`?ref=v0.1.0`), with a changelog
+entry for every version.

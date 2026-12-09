@@ -120,6 +120,6 @@ Projects that aren't apps show a `brand` instead of a mockup (it takes precedenc
     brand:
       logo: /img/brands/terraform-onlight.png   # full lockup; logo_dark for dark mode
       wide: true                                # a long, thin lockup: shown wider
-      icon: /img/brands/aws-cloudformation.svg  # or a square icon with a label
-      label: AWS CloudFormation
+      icon: /img/brands/<tool>.svg              # or a square icon with a label
+      label: <Tool name>
       wordmark: true                            # or this site's conca+n8 mark

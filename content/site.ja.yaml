@@ -38,8 +38,8 @@ groups:
     title: プラットフォーム・インフラ
     blurb: |
       オープンに進めているプラットフォームの仕事です。混在したインフラのための
-      オペレーターポータル、パイプラインで使う CI/CD ヘルパー、そしてそこから生まれた
-      Terraform・CloudFormation のテンプレートがあります。
+      オペレーターポータル、パイプラインで使う CI/CD ヘルパー、そしてそのデプロイ先となる
+      リファレンスインフラ（CI でテストしている Terraform と Kubernetes）があります。
   - id: japanese
     title: 日本語学習スイート
     blurb: |

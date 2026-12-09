@@ -18,6 +18,9 @@ stack: [JavaScript (ES modules), d3-force, sql.js, PWA, GitHub Actions, GitHub P
 roadmap:
   - title: Open-source data tool for collections of Japanese words
     status: now
+  - title: "0.8.0: a daily study plan for the SRS drill"
+    status: now
+    detail: Daily limits for new cards and reviews, a drill home page with a forecast, decks built from saved filters, and cards for the components kanji share.
   - title: Archetype for other languages
     status: later
 ---
