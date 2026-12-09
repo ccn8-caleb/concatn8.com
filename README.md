@@ -71,7 +71,9 @@ each page (a click is remembered; a browser set to Japanese starts in Japanese).
 - Interface strings (menus, buttons, headings in templates) are in
   `internal/site/i18n.go`. A missing Japanese string fails the build.
 - Japanese paragraphs can be wrapped freely in the source; line breaks between
-  Japanese characters don't become spaces.
+  Japanese characters, or next to Japanese punctuation (、。・「」（）), don't become
+  spaces. Any other line break does, including one before or after a link, bold or
+  code (`internal/site/markdown.go`).
 - In YAML, wrap Japanese text only inside `|` blocks. A wrapped plain value (no `|`)
   joins its lines with a space, which shows up as a gap in Japanese; the tests catch it.
 - Japanese pages load IBM Plex Sans JP from `static/css/fonts-ja.css` (self-hosted
