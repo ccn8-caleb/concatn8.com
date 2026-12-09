@@ -95,6 +95,9 @@ which is the generator's own folder. It leaves every other file alone.
 
 - **Why images:** GitHub shows a profile README without CSS or web fonts, so every styled
   part is an SVG in a light and a dark version, picked by `<picture>`.
+- **Sizes:** GitHub's README column is 846px wide on a desktop and about 310–330px on a
+  phone. Most images also come in a phone version (`*-narrow-*.svg`, drawn 330px wide), which
+  `<picture>` picks on screens up to 767px wide. Only the buttons have one size for both.
 - **Fonts:** text is drawn as outlines from the site's fonts. Static TTFs of Unbounded and
   Chivo live in `internal/profile/fonts/`, licensed like `static/fonts/OFL-*.txt`, and are
   read with `golang.org/x/image/font/sfnt`.
