@@ -46,10 +46,11 @@ func (t theme) tint(group, slug string) tint {
 	}
 }
 
-// Width of the full-width images, in px. GitHub scales them to the README's
-// column, so this sets the proportions; text sizes match the site's at about
-// this width.
-const width = 880.0
+// Width of the full-width images, in px: GitHub's profile README column on
+// desktop (846px in any window 1280px or wider, measured December 2026). The
+// images are shown at their own size, so on desktop they're drawn 1:1, which
+// keeps small text and 1px lines sharp; narrower screens scale them down.
+const width = 846.0
 
 // canvas collects an SVG's elements.
 type canvas struct {
@@ -102,7 +103,10 @@ func (c *canvas) text(s style, str string, x, y float64, fill string) error {
 			c.ids[g.key] = id
 			c.def(`<path id="%s" d="%s"/>`, id, d)
 		}
-		fmt.Fprintf(&b, `<use href="#%s" x="%s" y="%s"/>`, id, num(g.x), num(g.y))
+		// The baseline on a whole pixel keeps horizontal strokes on the
+		// pixel grid at 1:1 (outlines get no hinting). Horizontal positions
+		// stay exact: rounding those makes the letter spacing uneven.
+		fmt.Fprintf(&b, `<use href="#%s" x="%s" y="%s"/>`, id, num(g.x), num(math.Round(g.y)))
 	}
 	b.WriteString("</g>")
 	c.add("%s", b.String())
@@ -216,9 +220,10 @@ func highlights(fs *fonts, t theme, hs []highlight) (string, error) {
 	c.h = padY + 22 + 12 + float64(maxLines)*20 + padY - 6
 	c.panel(t, t.surface)
 	for i, h := range hs {
-		x := float64(i)*col + padX
+		left := math.Round(float64(i) * col)
+		x := left + padX
 		if i > 0 {
-			c.add(`<rect x="%s" y="3" width="1" height="%s" fill="%s"/>`, num(float64(i)*col), num(c.h-3), t.line)
+			c.add(`<rect x="%s" y="3" width="1" height="%s" fill="%s"/>`, num(left), num(c.h-3), t.line)
 		}
 		color := t.accent
 		if i%2 == 1 {
@@ -256,8 +261,9 @@ type chip struct {
 	tint                 func(theme) tint
 }
 
-// Chips sit two to a row.
-const chipWidth = width/2 - 6
+// Chips sit two to a row at their own size: two of them plus the space
+// between the images must fit the column, or the second one wraps.
+const chipWidth = 419.0
 
 func projectChip(fs *fonts, t theme, ch chip) (string, error) {
 	name := style{fs.display, fs.fallback, 15, -0.01}

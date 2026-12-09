@@ -56,7 +56,7 @@ func Render(c *site.Content) (Files, error) {
 	if err := image("hero", func(t theme) (string, error) { return hero(fs, t, eyebrow, s.Name, plain(s.Tagline)) }); err != nil {
 		return nil, err
 	}
-	w("<a href=\"%s/\">%s</a>\n\n", base, picture("hero", s.Name+", "+eyebrow+". "+plain(s.Tagline), ` width="100%"`))
+	w("<a href=\"%s/\">%s</a>\n\n", base, picture("hero", s.Name+", "+eyebrow+". "+plain(s.Tagline), ""))
 
 	// Availability, and buttons into the portfolio. GitHub is where this
 	// is shown, so the site's GitHub button becomes the portfolio's.
@@ -105,7 +105,7 @@ func Render(c *site.Content) (Files, error) {
 		for _, h := range hs {
 			alt = append(alt, h.value+": "+h.label)
 		}
-		w("<a href=\"%s/\">%s</a>\n\n", base, picture("highlights", strings.Join(alt, "; "), ` width="100%"`))
+		w("<a href=\"%s/\">%s</a>\n\n", base, picture("highlights", strings.Join(alt, "; "), ""))
 	}
 
 	// Projects, by the site's groups: a chip each, leading to the
@@ -118,7 +118,7 @@ func Render(c *site.Content) (Files, error) {
 		if err := image("label-"+g.ID, func(t theme) (string, error) { return label(fs, t, g.Title) }); err != nil {
 			return nil, err
 		}
-		w("%s\n\n", picture("label-"+g.ID, g.Title, ` width="100%"`))
+		w("%s\n\n", picture("label-"+g.ID, g.Title, ""))
 		w("<p>\n")
 		for _, p := range ps {
 			group, slug := p.Group, p.Slug
@@ -133,7 +133,7 @@ func Render(c *site.Content) (Files, error) {
 			if err := image(name, func(t theme) (string, error) { return projectChip(fs, t, ch) }); err != nil {
 				return nil, err
 			}
-			w("  <a href=\"%s\">%s</a>\n", href, picture(name, p.Title+": "+plain(p.Summary), ` width="49%"`))
+			w("  <a href=\"%s\">%s</a>\n", href, picture(name, p.Title+": "+plain(p.Summary), ""))
 		}
 		w("</p>\n\n")
 	}
