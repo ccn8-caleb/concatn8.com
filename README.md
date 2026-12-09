@@ -54,6 +54,36 @@ hosted copy whose API differs from their own, so a breaking change only takes ef
 as each app is released with it. Copy the file into the apps'
 `site/js/core/concatn8-apps.js` at their next releases to refresh their fallback.
 
+### The GitHub profile
+
+The profile README at [github.com/ccn8-caleb](https://github.com/ccn8-caleb) (repository
+`ccn8-caleb/ccn8-caleb`) is generated from this site's English content, so it reads as
+the site's front page. It has:
+
+- the name, title and tagline
+- the intro and the availability status
+- the highlights
+- each project group, with a card per project linking to its page here
+
+After changing `content/site.yaml` or a project's title, summary or status, regenerate it
+and commit the result in the profile repository:
+
+```sh
+go run . profile -out ../ccn8-caleb   # path to a checkout of ccn8-caleb/ccn8-caleb
+```
+
+It writes `README.md` and `assets/*.svg` there and leaves other files alone.
+
+- **Why images:** GitHub shows a profile README without CSS or web fonts, so every styled
+  part is an SVG in a light and a dark version, picked by `<picture>`.
+- **Fonts:** text is drawn as outlines from the site's fonts. Static TTFs of Unbounded and
+  Chivo live in `internal/profile/fonts/`, licensed like `static/fonts/OFL-*.txt`, and are
+  read with `golang.org/x/image/font/sfnt`.
+- **Colours:** the palette is copied from `static/css/site.css` into
+  `internal/profile/svg.go`. Change both together.
+- **Missing characters:** a character none of the fonts has fails the command instead of
+  leaving a gap. The `→` is drawn as a shape.
+
 ### Translating (日本語)
 
 English is the source and lives at `/`. Japanese is built from the same content at

@@ -2,6 +2,7 @@
 //
 //	go run . build            # production build into ./dist
 //	go run . serve            # dev server with drafts and live reload on :8080
+//	go run . profile -out DIR # GitHub profile README and images, into a checkout of ccn8-caleb/ccn8-caleb
 package main
 
 import (
@@ -10,6 +11,7 @@ import (
 	"log"
 	"os"
 
+	"github.com/ccn8-caleb/concatn8.com/internal/profile"
 	"github.com/ccn8-caleb/concatn8.com/internal/site"
 )
 
@@ -35,6 +37,23 @@ func main() {
 		if err := site.Serve(*opt, *addr); err != nil {
 			log.Fatal(err)
 		}
+	case "profile":
+		fs := flag.NewFlagSet("profile", flag.ExitOnError)
+		root := fs.String("root", ".", "project root (content/)")
+		out := fs.String("out", "", "checkout of the profile repository (ccn8-caleb/ccn8-caleb)")
+		fs.Parse(os.Args[2:])
+		if *out == "" {
+			log.Fatal("profile: -out is required: the profile repository's checkout")
+		}
+		c, err := site.Load(*root, false, "en")
+		if err != nil {
+			log.Fatal(err)
+		}
+		paths, err := profile.Write(c, *out)
+		if err != nil {
+			log.Fatal(err)
+		}
+		log.Printf("profile: wrote %d files into %s", len(paths), *out)
 	default:
 		usage()
 	}
@@ -50,6 +69,6 @@ func commonFlags(fs *flag.FlagSet, out string, drafts bool) *site.Options {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: concatn8 build|serve [flags]   (-h for flags)")
+	fmt.Fprintln(os.Stderr, "usage: concatn8 build|serve|profile [flags]   (-h for flags)")
 	os.Exit(2)
 }
