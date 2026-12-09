@@ -4,7 +4,6 @@
 name: Caleb Wallace
 title: Platform / Cloud Engineer
 location: Tokyo, Japan
-# Draft from your answer in .local/QUESTIONNAIRE.md §1.6.
 tagline: Building systems that connect people with each other, with opportunity, and with brighter futures.
 intro: |
   I'm a platform and cloud engineer living in Tokyo. On a small cloud engineering team
@@ -49,8 +48,8 @@ groups:
     title: Platform & infrastructure
     blurb: |
       Platform work I do in the open: an operator portal for mixed infrastructure, the
-      CI/CD helpers my pipelines run on, and the Terraform and CloudFormation templates I
-      build from them.
+      CI/CD helpers my pipelines run on, and the reference infrastructure (Terraform and
+      Kubernetes, tested in CI) they deploy to.
   - id: japanese
     title: Japanese learning suite
     blurb: |

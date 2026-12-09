@@ -37,7 +37,8 @@ Unknown keys in content files fail the build, so typos don't disappear silently.
 Project cards pull language and last-push date from the GitHub API for public repos
 (`repo:`), cached in `.cache/github.json`.
 
-**Deploy:** pushes to `master` build and deploy (`.github/workflows/pages.yml`);
+**Deploy:** pushes to `master` build and deploy (`.github/workflows/pages.yml`), then
+update the GitHub profile;
 `development` and PRs run checks only. A weekly run refreshes the GitHub stats.
 
 ### The shared app picker
@@ -53,6 +54,54 @@ when the way apps call it changes (its options or returned handle); apps ignore 
 hosted copy whose API differs from their own, so a breaking change only takes effect
 as each app is released with it. Copy the file into the apps'
 `site/js/core/concatn8-apps.js` at their next releases to refresh their fallback.
+
+### The GitHub profile
+
+The profile README at [github.com/ccn8-caleb](https://github.com/ccn8-caleb) (repository
+`ccn8-caleb/ccn8-caleb`) is generated from this site's English content. It's a short
+landing page, not a second portfolio: it sends visitors from GitHub to the site, and
+visitors from the site to the repositories. It has:
+
+- the banner: title, name and tagline
+- the availability status
+- buttons into the portfolio, the cloud page and LinkedIn
+- the highlights
+- each project group as a compact list, one chip per project, linking to its repository
+  (or to its page here while the repository isn't public)
+
+**It updates itself.** After each deployment from `master`, the `profile` job in
+`.github/workflows/pages.yml` regenerates the profile from the content just deployed. If
+anything changed, it pushes a commit to the profile's `main`. It pushes straight to `main`
+instead of opening a pull request, because the content was already reviewed here, in this
+repository's pull requests and release.
+
+- **Access:** the job signs in with `PROFILE_DEPLOY_KEY`, a repository secret holding a
+  deploy key that has write access to the profile repository and nothing else. To replace
+  the key:
+  1. Generate a new one: `ssh-keygen -t ed25519`.
+  2. Add the public half to the profile repository's deploy keys, with write access.
+  3. Store the private half as the secret here, then delete the old key.
+- **Don't edit the profile by hand:** the next deployment overwrites `README.md` and
+  `assets/*.svg`.
+
+To see a change before it deploys, generate into a checkout of the profile repository:
+
+```sh
+go run . profile -out ../ccn8-caleb   # path to a checkout of ccn8-caleb/ccn8-caleb
+```
+
+The command writes `README.md` and `assets/*.svg`, and removes any other SVG in `assets/`,
+which is the generator's own folder. It leaves every other file alone.
+
+- **Why images:** GitHub shows a profile README without CSS or web fonts, so every styled
+  part is an SVG in a light and a dark version, picked by `<picture>`.
+- **Fonts:** text is drawn as outlines from the site's fonts. Static TTFs of Unbounded and
+  Chivo live in `internal/profile/fonts/`, licensed like `static/fonts/OFL-*.txt`, and are
+  read with `golang.org/x/image/font/sfnt`.
+- **Colours:** the palette is copied from `static/css/site.css` into
+  `internal/profile/svg.go`. Change both together.
+- **Missing characters:** a character none of the fonts has fails the command instead of
+  leaving a gap. The `→` is drawn as a shape.
 
 ### Translating (日本語)
 
@@ -71,7 +120,9 @@ each page (a click is remembered; a browser set to Japanese starts in Japanese).
 - Interface strings (menus, buttons, headings in templates) are in
   `internal/site/i18n.go`. A missing Japanese string fails the build.
 - Japanese paragraphs can be wrapped freely in the source; line breaks between
-  Japanese characters don't become spaces.
+  Japanese characters, or next to Japanese punctuation (、。・「」（）), don't become
+  spaces. Any other line break does, including one before or after a link, bold or
+  code (`internal/site/markdown.go`).
 - In YAML, wrap Japanese text only inside `|` blocks. A wrapped plain value (no `|`)
   joins its lines with a space, which shows up as a gap in Japanese; the tests catch it.
 - Japanese pages load IBM Plex Sans JP from `static/css/fonts-ja.css` (self-hosted
@@ -118,8 +169,8 @@ Re-run it after a project's front page changes, then commit the new images.
 Projects that aren't apps show a `brand` instead of a mockup (it takes precedence):
 
     brand:
-      logo: /img/brands/terraform-onlight.png   # full lockup; logo_dark for dark mode
+      logo: /img/brands/infra-nexus-onlight.svg # full lockup; logo_dark for dark mode
       wide: true                                # a long, thin lockup: shown wider
-      icon: /img/brands/aws-cloudformation.svg  # or a square icon with a label
-      label: AWS CloudFormation
+      icon: /img/brands/<tool>.svg              # or a square icon with a label
+      label: <Tool name>
       wordmark: true                            # or this site's conca+n8 mark

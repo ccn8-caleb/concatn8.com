@@ -25,8 +25,10 @@ roadmap:
     detail: |
       最初の Azure での実行で、Container Apps の失敗の報告に関するバグが 3 つ
       見つかりました。修正し、リリース前に Azure で動作を確認しています。
-  - title: Container Apps で壊れたイメージを 10 分ではなく 1 分以内に検出
+  - title: すべてのコマンドを偽のクラウド CLI に対してエンドツーエンドでテストし、CI でカバレッジ 85% 以上を必須に
     when: 0.1.10
+    status: done
+  - title: Container Apps で壊れたイメージを 10 分ではなく 1 分以内に検出
     status: next
   - title: すぐに使えるパイプラインテンプレート（GitHub の composite action と GitLab CI コンポーネント）
     status: later

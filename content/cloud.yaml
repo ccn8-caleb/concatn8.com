@@ -12,17 +12,17 @@ certifications:
   - code: SOA-C02
     name: AWS Certified SysOps Administrator – Associate
     issuer: Amazon Web Services
-    earned: ""          # TODO year
+    earned: February 2023
     current: false
   - code: AZ-104
     name: Microsoft Certified – Azure Administrator Associate
     issuer: Microsoft
-    earned: ""          # TODO year
+    earned: February 2025
     current: false
 
 experience:
-  - role: Cloud Engineer · project lead    # TODO confirm your title
-    context: Mid-sized SaaS company · small cloud engineering team
+  - role: DevOps Engineer · project lead
+    context: Mid-sized SaaS company (US) · small cloud engineering team
     summary: |
       Led a range of infrastructure projects across AWS and Azure, from the container
       platforms our products ran on to the pipelines that deployed to them.
