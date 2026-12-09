@@ -118,7 +118,7 @@ Re-run it after a project's front page changes, then commit the new images.
 Projects that aren't apps show a `brand` instead of a mockup (it takes precedence):
 
     brand:
-      logo: /img/brands/terraform-onlight.png   # full lockup; logo_dark for dark mode
+      logo: /img/brands/infra-nexus-onlight.svg # full lockup; logo_dark for dark mode
       wide: true                                # a long, thin lockup: shown wider
       icon: /img/brands/<tool>.svg              # or a square icon with a label
       label: <Tool name>

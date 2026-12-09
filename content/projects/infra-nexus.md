@@ -5,10 +5,11 @@ order: 3
 status: Growing
 summary: Reference infrastructure, tested in CI. Terraform modules for AWS, the AWS and Azure environments built from them, and the Kubernetes layer that runs on those clusters.
 repo: ccn8-caleb/infra-nexus
-brand:  # reference infrastructure, not an app: show the tool it builds with
-  logo: /img/brands/terraform-onlight.png
-  logo_dark: /img/brands/terraform-ondark.png
-  alt: Terraform
+brand:  # reference infrastructure, not an app: show the tools it builds with
+  logo: /img/brands/infra-nexus-onlight.svg
+  logo_dark: /img/brands/infra-nexus-ondark.svg
+  alt: Terraform and Kubernetes
+  wide: true
 why: |
   I wanted one public place where a reviewer can follow the whole path from network to
   cluster to workload, with every piece tested. It replaces my older Terraform and
