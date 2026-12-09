@@ -37,7 +37,8 @@ Unknown keys in content files fail the build, so typos don't disappear silently.
 Project cards pull language and last-push date from the GitHub API for public repos
 (`repo:`), cached in `.cache/github.json`.
 
-**Deploy:** pushes to `master` build and deploy (`.github/workflows/pages.yml`);
+**Deploy:** pushes to `master` build and deploy (`.github/workflows/pages.yml`), then
+update the GitHub profile;
 `development` and PRs run checks only. A weekly run refreshes the GitHub stats.
 
 ### The shared app picker
@@ -68,14 +69,29 @@ visitors from the site to the repositories. It has:
 - each project group as a compact list, one chip per project, linking to its repository
   (or to its page here while the repository isn't public)
 
-After changing `content/site.yaml` or a project's title, repository or status, regenerate it
-and commit the result in the profile repository:
+**It updates itself.** After each deployment from `master`, the `profile` job in
+`.github/workflows/pages.yml` regenerates the profile from the content just deployed. If
+anything changed, it pushes a commit to the profile's `main`. It pushes straight to `main`
+instead of opening a pull request, because the content was already reviewed here, in this
+repository's pull requests and release.
+
+- **Access:** the job signs in with `PROFILE_DEPLOY_KEY`, a repository secret holding a
+  deploy key that has write access to the profile repository and nothing else. To replace
+  the key:
+  1. Generate a new one: `ssh-keygen -t ed25519`.
+  2. Add the public half to the profile repository's deploy keys, with write access.
+  3. Store the private half as the secret here, then delete the old key.
+- **Don't edit the profile by hand:** the next deployment overwrites `README.md` and
+  `assets/*.svg`.
+
+To see a change before it deploys, generate into a checkout of the profile repository:
 
 ```sh
 go run . profile -out ../ccn8-caleb   # path to a checkout of ccn8-caleb/ccn8-caleb
 ```
 
-It writes `README.md` and `assets/*.svg` there and leaves other files alone.
+The command writes `README.md` and `assets/*.svg`, and removes any other SVG in `assets/`,
+which is the generator's own folder. It leaves every other file alone.
 
 - **Why images:** GitHub shows a profile README without CSS or web fonts, so every styled
   part is an SVG in a light and a dark version, picked by `<picture>`.

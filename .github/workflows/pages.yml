@@ -80,3 +80,45 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # After each deployment: regenerate the GitHub profile (ccn8-caleb/ccn8-caleb)
+  # from the content just deployed, and push it to the profile's main when it
+  # changed. The output was reviewed here, in this repository's pull requests
+  # and release, so it isn't reviewed again there. PROFILE_DEPLOY_KEY is a
+  # deploy key with write access to that one repository; a deploy key can
+  # push but can't open pull requests.
+  profile:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: profile
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Check out the profile repository
+        uses: actions/checkout@v7
+        with:
+          repository: ccn8-caleb/ccn8-caleb
+          ref: main
+          ssh-key: ${{ secrets.PROFILE_DEPLOY_KEY }}
+          path: .profile
+      - name: Regenerate the profile
+        run: go run . profile -out .profile
+      - name: Push it if it changed
+        working-directory: .profile
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The profile is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Regenerate from concatn8.com ${GITHUB_SHA::7}" \
+            -m "https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push origin HEAD:main

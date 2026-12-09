@@ -48,8 +48,8 @@ func Render(c *site.Content) (Files, error) {
 		return nil
 	}
 
-	w("<!-- Generated from concatn8.com's content by `go run . profile` in\n")
-	w("     github.com/%s. Edit the content there and regenerate; edits here are overwritten. -->\n\n", s.SourceRepo)
+	w("<!-- Generated from concatn8.com's content (github.com/%s, `go run . profile`)\n", s.SourceRepo)
+	w("     after each deployment of the site. Edit the content there; edits here are overwritten. -->\n\n")
 
 	// Banner.
 	eyebrow := s.Title + " · " + s.Location
@@ -155,7 +155,9 @@ func picture(name, alt, attrs string) string {
 }
 
 // Write renders the profile into dir, the profile repository's checkout. It
-// writes README.md and its images, and leaves every other file alone.
+// writes README.md and its images, and removes any other SVG in assets/,
+// which is the generator's own folder: an image the README stopped using
+// would otherwise linger. Every other file is left alone.
 func Write(c *site.Content, dir string) ([]string, error) {
 	files, err := Render(c)
 	if err != nil {
@@ -173,6 +175,17 @@ func Write(c *site.Content, dir string) ([]string, error) {
 		}
 		if err := os.WriteFile(full, []byte(files[p]), 0o644); err != nil {
 			return nil, err
+		}
+	}
+	old, err := filepath.Glob(filepath.Join(dir, "assets", "*.svg"))
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range old {
+		if _, ok := files["assets/"+filepath.Base(f)]; !ok {
+			if err := os.Remove(f); err != nil {
+				return nil, err
+			}
 		}
 	}
 	return paths, nil

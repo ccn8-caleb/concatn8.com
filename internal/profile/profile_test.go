@@ -4,6 +4,8 @@ import (
 	"encoding/xml"
 	"errors"
 	"io"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -125,5 +127,44 @@ func TestMissingGlyph(t *testing.T) {
 	// The arrow is drawn, so it's fine.
 	if _, err := (style{fs.body, fs.fallback, 15, 0}).width("VM → Kubernetes"); err != nil {
 		t.Error(err)
+	}
+}
+
+// Write replaces the generated files, removes images the README no longer
+// uses, and leaves everything outside assets/*.svg alone.
+func TestWrite(t *testing.T) {
+	c, err := site.Load("../..", false, "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, "assets"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, body := range map[string]string{
+		"assets/old-card-light.svg": "<svg/>",
+		"assets/photo.png":          "png",
+		"LICENSE":                   "mine",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	paths, err := Write(c, dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range paths {
+		if _, err := os.Stat(filepath.Join(dir, p)); err != nil {
+			t.Errorf("%s wasn't written: %v", p, err)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "assets/old-card-light.svg")); !os.IsNotExist(err) {
+		t.Error("an SVG the README doesn't use was kept")
+	}
+	for _, keep := range []string{"assets/photo.png", "LICENSE"} {
+		if _, err := os.Stat(filepath.Join(dir, keep)); err != nil {
+			t.Errorf("%s was removed: %v", keep, err)
+		}
 	}
 }
