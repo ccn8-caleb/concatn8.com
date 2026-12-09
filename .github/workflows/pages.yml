@@ -1,5 +1,7 @@
 # Checks every push/PR; builds and deploys to GitHub Pages from master.
 # Branches: feature → development (checked, not deployed) → master (deployed).
+# The weekly schedule runs on the default branch (development), and the Pages
+# environment only deploys from master, so it starts a master run instead.
 name: Build and deploy
 
 on:
@@ -15,7 +17,20 @@ permissions:
   contents: read
 
 jobs:
+  # Mondays: rebuild master so the project cards get fresh GitHub stats.
+  refresh:
+    if: github.event_name == 'schedule'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start a master run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref master --repo "$GITHUB_REPOSITORY"
+
   check:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -31,7 +46,7 @@ jobs:
 
   build:
     needs: check
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
