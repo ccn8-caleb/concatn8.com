@@ -36,7 +36,7 @@ func Render(c *site.Content) (Files, error) {
 	var readme strings.Builder
 	w := func(format string, a ...any) { fmt.Fprintf(&readme, format, a...) }
 
-	// image renders one image in both themes.
+	// image renders one image in both themes, at one size for every screen.
 	image := func(name string, draw func(theme) (string, error)) error {
 		for _, t := range themes {
 			svg, err := draw(t)
@@ -47,16 +47,26 @@ func Render(c *site.Content) (Files, error) {
 		}
 		return nil
 	}
+	// sized renders one image in both themes for each layout: desktop and
+	// phone.
+	sized := func(name string, draw func(theme, layout) (string, error)) error {
+		for _, l := range layouts {
+			if err := image(name+l.name, func(t theme) (string, error) { return draw(t, l) }); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
 
 	w("<!-- Generated from concatn8.com's content (github.com/%s, `go run . profile`)\n", s.SourceRepo)
 	w("     after each deployment of the site. Edit the content there; edits here are overwritten. -->\n\n")
 
 	// Banner.
 	eyebrow := s.Title + " · " + s.Location
-	if err := image("hero", func(t theme) (string, error) { return hero(fs, t, eyebrow, s.Name, plain(s.Tagline)) }); err != nil {
+	if err := sized("hero", func(t theme, l layout) (string, error) { return hero(fs, t, l, eyebrow, s.Name, plain(s.Tagline)) }); err != nil {
 		return nil, err
 	}
-	w("<a href=\"%s/\">%s</a>\n\n", base, picture("hero", s.Name+", "+eyebrow+". "+plain(s.Tagline), ` width="100%"`))
+	w("<a href=\"%s/\">%s</a>\n\n", base, picture("hero", s.Name+", "+eyebrow+". "+plain(s.Tagline), true))
 
 	// Availability, and buttons into the portfolio. GitHub is where this
 	// is shown, so the site's GitHub button becomes the portfolio's.
@@ -70,11 +80,11 @@ func Render(c *site.Content) (Files, error) {
 		return nil, fmt.Errorf("content/site.yaml: the profile needs a link with icon: linkedin")
 	}
 	if s.Status != "" {
-		if err := image("status", func(t theme) (string, error) { return status(fs, t, plain(s.Status)) }); err != nil {
+		if err := sized("status", func(t theme, l layout) (string, error) { return status(fs, t, l, plain(s.Status)) }); err != nil {
 			return nil, err
 		}
 		// Its own paragraph, so there's a line's space before the buttons.
-		w("<p><a href=\"%s\">%s</a></p>\n\n", linkedIn, picture("status", plain(s.Status), ""))
+		w("<p><a href=\"%s\">%s</a></p>\n\n", linkedIn, picture("status", plain(s.Status), true))
 	}
 	w("<p>\n")
 	for _, b := range []struct {
@@ -88,7 +98,7 @@ func Render(c *site.Content) (Files, error) {
 		if err := image(b.name, func(t theme) (string, error) { return button(fs, t, b.label, b.primary) }); err != nil {
 			return nil, err
 		}
-		w("  <a href=\"%s\">%s</a>\n", b.href, picture(b.name, b.label, ""))
+		w("  <a href=\"%s\">%s</a>\n", b.href, picture(b.name, b.label, false))
 	}
 	w("</p>\n\n")
 
@@ -98,14 +108,14 @@ func Render(c *site.Content) (Files, error) {
 		for _, h := range s.Highlights {
 			hs = append(hs, highlight{plain(h.Value), plain(h.Label)})
 		}
-		if err := image("highlights", func(t theme) (string, error) { return highlights(fs, t, hs) }); err != nil {
+		if err := sized("highlights", func(t theme, l layout) (string, error) { return highlights(fs, t, l, hs) }); err != nil {
 			return nil, err
 		}
 		var alt []string
 		for _, h := range hs {
 			alt = append(alt, h.value+": "+h.label)
 		}
-		w("<a href=\"%s/\">%s</a>\n\n", base, picture("highlights", strings.Join(alt, "; "), ` width="100%"`))
+		w("<a href=\"%s/\">%s</a>\n\n", base, picture("highlights", strings.Join(alt, "; "), true))
 	}
 
 	// Projects, by the site's groups: a chip each, leading to the
@@ -115,10 +125,10 @@ func Render(c *site.Content) (Files, error) {
 		if len(ps) == 0 {
 			continue
 		}
-		if err := image("label-"+g.ID, func(t theme) (string, error) { return label(fs, t, g.Title) }); err != nil {
+		if err := sized("label-"+g.ID, func(t theme, l layout) (string, error) { return label(fs, t, l, g.Title) }); err != nil {
 			return nil, err
 		}
-		w("%s\n\n", picture("label-"+g.ID, g.Title, ` width="100%"`))
+		w("%s\n\n", picture("label-"+g.ID, g.Title, true))
 		w("<p>\n")
 		for _, p := range ps {
 			group, slug := p.Group, p.Slug
@@ -130,28 +140,40 @@ func Render(c *site.Content) (Files, error) {
 			ch := chip{title: p.Title, where: where, status: p.Status,
 				tint: func(t theme) tint { return t.tint(group, slug) }}
 			name := "project-" + p.Slug
-			if err := image(name, func(t theme) (string, error) { return projectChip(fs, t, ch) }); err != nil {
+			if err := sized(name, func(t theme, l layout) (string, error) { return projectChip(fs, t, l, ch) }); err != nil {
 				return nil, err
 			}
-			w("  <a href=\"%s\">%s</a>\n", href, picture(name, p.Title+": "+plain(p.Summary), ` width="49%"`))
+			w("  <a href=\"%s\">%s</a>\n", href, picture(name, p.Title+": "+plain(p.Summary), true))
 		}
 		w("</p>\n\n")
 	}
 
 	more := "The full story, case studies and roadmap are on concatn8.com →"
-	if err := image("link-portfolio", func(t theme) (string, error) { return link(fs, t, more) }); err != nil {
+	if err := sized("link-portfolio", func(t theme, l layout) (string, error) { return link(fs, t, l, more) }); err != nil {
 		return nil, err
 	}
-	w("<p><a href=\"%s/\">%s</a></p>\n", base, picture("link-portfolio", more, ""))
+	w("<p><a href=\"%s/\">%s</a></p>\n", base, picture("link-portfolio", more, true))
 	files["README.md"] = readme.String()
 	return files, nil
 }
 
 // picture is an image in both themes: GitHub picks the dark one when the
-// viewer's color scheme is dark.
-func picture(name, alt, attrs string) string {
-	return fmt.Sprintf(`<picture><source media="(prefers-color-scheme: dark)" srcset="assets/%s-dark.svg"><img alt="%s" src="assets/%s-light.svg"%s></picture>`,
-		name, html.EscapeString(alt), name, attrs)
+// viewer's color scheme is dark. A sized image also has a phone set, picked
+// on narrow screens (the first matching <source> wins, so they come first).
+func picture(name, alt string, sized bool) string {
+	var b strings.Builder
+	b.WriteString("<picture>")
+	if sized {
+		for _, l := range layouts {
+			if l.media != "" {
+				fmt.Fprintf(&b, `<source media="%s and (prefers-color-scheme: dark)" srcset="assets/%s%s-dark.svg">`, l.media, name, l.name)
+				fmt.Fprintf(&b, `<source media="%s" srcset="assets/%s%s-light.svg">`, l.media, name, l.name)
+			}
+		}
+	}
+	fmt.Fprintf(&b, `<source media="(prefers-color-scheme: dark)" srcset="assets/%s-dark.svg"><img alt="%s" src="assets/%s-light.svg"></picture>`,
+		name, html.EscapeString(alt), name)
+	return b.String()
 }
 
 // Write renders the profile into dir, the profile repository's checkout. It
