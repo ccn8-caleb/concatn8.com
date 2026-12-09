@@ -330,6 +330,23 @@ func status(fs *fonts, t theme, label string) (string, error) {
 	return c.String(), nil
 }
 
+// link is the site's text link (a in site.css): lime, with a thin underline
+// set a little below the baseline. GitHub can't color a README's own links,
+// so a link meant to look like the site's is an image.
+func link(fs *fonts, t theme, label string) (string, error) {
+	s := style{fs.body, fs.fallback, 16, 0}
+	w, err := s.width(label)
+	if err != nil {
+		return "", err
+	}
+	c := &canvas{w: math.Ceil(w + 2), h: 26, title: label}
+	if err := c.text(s, label, 1, 18, t.accent); err != nil {
+		return "", err
+	}
+	c.add(`<rect x="1" y="%s" width="%s" height="1" fill="%s"/>`, num(18+0.18*16), num(w), t.accent)
+	return c.String(), nil
+}
+
 // rgb and alpha split CSS's "rgb(r g b / a)", which SVG 1.1 renderers
 // don't all read, into a color and an opacity.
 func rgb(css string) string {

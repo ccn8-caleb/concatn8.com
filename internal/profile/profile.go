@@ -69,13 +69,14 @@ func Render(c *site.Content) (Files, error) {
 	if linkedIn == "" {
 		return nil, fmt.Errorf("content/site.yaml: the profile needs a link with icon: linkedin")
 	}
-	w("<p>\n")
 	if s.Status != "" {
 		if err := image("status", func(t theme) (string, error) { return status(fs, t, plain(s.Status)) }); err != nil {
 			return nil, err
 		}
-		w("  <a href=\"%s\">%s</a><br>\n", linkedIn, picture("status", plain(s.Status), ""))
+		// Its own paragraph, so there's a line's space before the buttons.
+		w("<p><a href=\"%s\">%s</a></p>\n\n", linkedIn, picture("status", plain(s.Status), ""))
 	}
+	w("<p>\n")
 	for _, b := range []struct {
 		name, label, href string
 		primary           bool
@@ -137,7 +138,11 @@ func Render(c *site.Content) (Files, error) {
 		w("</p>\n\n")
 	}
 
-	w("<p><a href=\"%s/\">The full story, case studies and roadmap are on concatn8.com →</a></p>\n", base)
+	more := "The full story, case studies and roadmap are on concatn8.com →"
+	if err := image("link-portfolio", func(t theme) (string, error) { return link(fs, t, more) }); err != nil {
+		return nil, err
+	}
+	w("<p><a href=\"%s/\">%s</a></p>\n", base, picture("link-portfolio", more, ""))
 	files["README.md"] = readme.String()
 	return files, nil
 }
