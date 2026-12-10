@@ -160,13 +160,24 @@ func Render(c *site.Content) (Files, error) {
 // picture is an image in both themes: GitHub picks the dark one when the
 // viewer's color scheme is dark. A sized image also has a phone set, picked
 // on narrow screens (the first matching <source> wins, so they come first).
+//
+// A signed-in viewer can fix GitHub's theme to light or dark. GitHub's
+// themed-picture script then rewrites every <source> whose media contains
+// "prefers-color-scheme: dark" (or light, with that one space) to match
+// always or never, dropping the rest of the query. The phone sources spell
+// it without the space, so the script leaves them alone and they keep
+// their width: desktop shows the desktop images in every theme setting.
+// The cost: on a phone, a fixed GitHub theme that differs from the phone's
+// own light/dark setting gets the phone's.
+const phoneDark = "(prefers-color-scheme:dark)"
+
 func picture(name, alt string, sized bool) string {
 	var b strings.Builder
 	b.WriteString("<picture>")
 	if sized {
 		for _, l := range layouts {
 			if l.media != "" {
-				fmt.Fprintf(&b, `<source media="%s and (prefers-color-scheme: dark)" srcset="assets/%s%s-dark.svg">`, l.media, name, l.name)
+				fmt.Fprintf(&b, `<source media="%s and %s" srcset="assets/%s%s-dark.svg">`, l.media, phoneDark, name, l.name)
 				fmt.Fprintf(&b, `<source media="%s" srcset="assets/%s%s-light.svg">`, l.media, name, l.name)
 			}
 		}

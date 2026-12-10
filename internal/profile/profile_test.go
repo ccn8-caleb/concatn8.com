@@ -60,6 +60,15 @@ func TestRender(t *testing.T) {
 		}
 		checkSVG(t, name, svg)
 	}
+
+	// GitHub's themed-picture script replaces the whole media of a source
+	// containing "prefers-color-scheme: light" or "…: dark" (see picture),
+	// so a source that also checks the width must not contain either.
+	for _, m := range regexp.MustCompile(`<source media="([^"]+)"`).FindAllStringSubmatch(readme, -1) {
+		if strings.Contains(m[1], "width") && regexp.MustCompile(`prefers-color-scheme: (light|dark)`).MatchString(m[1]) {
+			t.Errorf("GitHub's theme switch would drop the width from %q", m[1])
+		}
+	}
 }
 
 func checkSVG(t *testing.T, name, svg string) {
