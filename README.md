@@ -98,6 +98,10 @@ which is the generator's own folder. It leaves every other file alone.
 - **Sizes:** GitHub's README column is 846px wide on a desktop and about 310–330px on a
   phone. Most images also come in a phone version (`*-narrow-*.svg`, drawn 330px wide), which
   `<picture>` picks on screens up to 767px wide. Only the buttons have one size for both.
+- **Fixed GitHub themes:** for a signed-in viewer with a fixed light or dark theme, GitHub
+  rewrites any `<source>` media containing `prefers-color-scheme: dark` (with the space) to
+  match always or never. The phone sources spell it `(prefers-color-scheme:dark)` so they keep
+  their width. The comment on `picture` in `internal/profile/profile.go` explains the trade-off.
 - **Fonts:** text is drawn as outlines from the site's fonts. Static TTFs of Unbounded and
   Chivo live in `internal/profile/fonts/`, licensed like `static/fonts/OFL-*.txt`, and are
   read with `golang.org/x/image/font/sfnt`.
