@@ -29,10 +29,14 @@ roadmap:
     when: 0.1.0
     status: done
   - title: Kustomize overlays for kind, EKS and AKS
+    when: 0.1.1
+    status: done
+    detail: On EKS and AKS, three replicas spread across availability zones.
+  - title: GitOps with Flux, reconciling each cluster's overlay
     status: next
-  - title: Cluster add-ons (ingress, cert-manager, external-secrets on workload identity)
+  - title: Cluster add-ons (Gateway API with Envoy Gateway, cert-manager, external-secrets on workload identity)
     status: next
-  - title: GitOps and admission policy
+  - title: Admission policy
     status: later
 ---
 
@@ -46,10 +50,11 @@ roadmap:
   end-to-end tests of [build-helpers](/projects/build-helpers/) deploy to.
 - **Kubernetes:** a reference workload under the restricted Pod Security standard. It
   runs as non-root on a read-only filesystem, with its image pinned by digest, probes, a
-  PodDisruptionBudget and zero-downtime rollouts. CI applies it to a throwaway kind
-  cluster on every push and smoke-tests it through its Service.
+  PodDisruptionBudget and zero-downtime rollouts. Each cluster (kind, EKS, AKS) has
+  its own overlay. CI applies every overlay to a throwaway kind cluster on every push
+  and smoke-tests it through its Service.
 
 **Tests:** 28 plan-only `terraform test` runs with mock providers cover all 8 Terraform
 directories, and every input validation rule has a test that triggers it. CI fails when a
-directory or rule loses its tests. Releases are tagged (`?ref=v0.1.0`), with a changelog
+directory or rule loses its tests. Releases are tagged (`?ref=v0.1.1`), with a changelog
 entry for every version.
