@@ -34,8 +34,12 @@ roadmap:
     detail: On EKS and AKS, three replicas spread across availability zones.
   - title: GitOps with Flux, reconciling each cluster's overlay
     status: next
+  - title: Step-by-step reports from CI, with durations and a summary for every job, through build-helpers
+    status: next
   - title: Cluster add-ons (Gateway API with Envoy Gateway, cert-manager, external-secrets on workload identity)
     status: next
+  - title: Flux reporting each release it applies back to GitHub, as a commit status
+    status: later
   - title: Admission policy
     status: later
 ---
