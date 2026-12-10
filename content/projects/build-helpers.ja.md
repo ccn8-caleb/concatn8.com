@@ -29,6 +29,13 @@ roadmap:
     when: 0.1.10
     status: done
   - title: Container Apps で壊れたイメージを 10 分ではなく 1 分以内に検出
+    when: 0.1.17
+    status: done
+    detail: bh がレプリカの状態を読むようになり、存在しないイメージやクラッシュするコンテナーはデプロイから約 1 分で失敗します。Azure で確認済みです。
+  - title: "`bh run -- <command>`: どのツールのコマンドもそのまま実行し、時間を計り、複数のディレクトリで繰り返し、JSON でレポート"
+    status: next
+    detail: フラグはツールのものをそのまま使うので、新しく覚えることはありません。bh はコマンドの周りに必要なものだけを足します。
+  - title: ステップやジョブの間で共有するレポートと、GitHub のジョブサマリーやプルリクエストのコメントへのまとめ
     status: next
   - title: すぐに使えるパイプラインテンプレート（GitHub の composite action と GitLab CI コンポーネント）
     status: later

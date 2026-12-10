@@ -20,10 +20,18 @@ roadmap:
     when: 0.1.0
     status: done
   - title: kind・EKS・AKS 向けの Kustomize オーバーレイ
+    when: 0.1.1
+    status: done
+    detail: EKS と AKS では、レプリカ 3 つをアベイラビリティーゾーンに分散させます。
+  - title: Flux による GitOps（各クラスターが自分のオーバーレイを同期）
     status: next
-  - title: クラスターのアドオン（ingress、cert-manager、workload identity を使う external-secrets）
+  - title: build-helpers を通した CI のステップごとのレポート（所要時間と、ジョブごとのまとめ）
     status: next
-  - title: GitOps とアドミッションポリシー
+  - title: クラスターのアドオン（Envoy Gateway による Gateway API、cert-manager、workload identity を使う external-secrets）
+    status: next
+  - title: Flux が適用したリリースを、コミットステータスとして GitHub に報告
+    status: later
+  - title: アドミッションポリシー
     status: later
 ---
 
@@ -38,10 +46,11 @@ roadmap:
 - **Kubernetes:** restricted Pod Security 標準に沿ったリファレンスのワークロードです。
   非 root ユーザーが読み取り専用のファイルシステムで動かし、イメージはダイジェストで
   固定しています。プローブ、PodDisruptionBudget、ダウンタイムなしのロールアウトも
-  備えています。CI はプッシュのたびに使い捨ての kind クラスターへ適用し、Service
-  経由でスモークテストします。
+  備えています。クラスター（kind・EKS・AKS）ごとにオーバーレイがあり、CI はプッシュの
+  たびにすべてのオーバーレイを使い捨ての kind クラスターへ適用し、Service 経由で
+  スモークテストします。
 
 **テスト:** モックプロバイダーを使った plan のみの `terraform test` を 28 件実行し、
 8 つの Terraform ディレクトリすべてをカバーしています。入力値の検証ルールにも、それぞれ
 発動させるテストがあります。テストが欠けたディレクトリやルールがあれば CI が失敗
-します。リリースにはタグを付け（`?ref=v0.1.0`）、バージョンごとに変更履歴を書いています。
+します。リリースにはタグを付け（`?ref=v0.1.1`）、バージョンごとに変更履歴を書いています。

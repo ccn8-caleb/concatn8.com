@@ -36,6 +36,13 @@ roadmap:
     when: 0.1.10
     status: done
   - title: Catch a bad image on Container Apps within a minute, not ten
+    when: 0.1.17
+    status: done
+    detail: bh now reads the replicas' state, so a missing image or a crashing container fails the deploy in about a minute. Verified on Azure.
+  - title: "`bh run -- <command>`: run any tool's command unchanged, timed, across directories, with a JSON report"
+    status: next
+    detail: The tool's own flags, with nothing new to learn. bh only adds what goes around the command.
+  - title: Reports that steps and jobs share, summarised into the GitHub job summary or a pull request comment
     status: next
   - title: Ready-made pipeline templates (a GitHub composite action and a GitLab CI component)
     status: later
