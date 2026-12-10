@@ -16,7 +16,7 @@ why: |
   CloudFormation template collections. Only infrastructure lives here. The deploy and
   release mechanics live in build-helpers, which applies these environments to real
   clouds in its end-to-end tests.
-stack: [Terraform, AWS, Azure, Kubernetes, kind, GitHub Actions]
+stack: [Terraform, AWS, Azure, Kubernetes, Flux, kind, GitHub Actions]
 roadmap:
   - title: Modules for an AWS network, ECS Fargate, EKS and a GitHub OIDC role
     when: 0.1.0
@@ -33,7 +33,9 @@ roadmap:
     status: done
     detail: On EKS and AKS, three replicas spread across availability zones.
   - title: GitOps with Flux, reconciling each cluster's overlay
-    status: next
+    when: 0.1.2
+    status: done
+    detail: EKS and AKS follow the release tags, with no credentials. In CI, kind follows the commit under test.
   - title: Step-by-step reports from CI, with durations and a summary for every job, through build-helpers
     status: next
   - title: Cluster add-ons (Gateway API with Envoy Gateway, cert-manager, external-secrets on workload identity)
@@ -55,10 +57,11 @@ roadmap:
 - **Kubernetes:** a reference workload under the restricted Pod Security standard. It
   runs as non-root on a read-only filesystem, with its image pinned by digest, probes, a
   PodDisruptionBudget and zero-downtime rollouts. Each cluster (kind, EKS, AKS) has
-  its own overlay. CI applies every overlay to a throwaway kind cluster on every push
-  and smoke-tests it through its Service.
+  its own overlay, which Flux keeps in sync with the latest release. CI applies every
+  overlay to a throwaway kind cluster on every push and smoke-tests it through its
+  Service, then has Flux roll it out from the commit and tests it again.
 
 **Tests:** 28 plan-only `terraform test` runs with mock providers cover all 8 Terraform
 directories, and every input validation rule has a test that triggers it. CI fails when a
-directory or rule loses its tests. Releases are tagged (`?ref=v0.1.1`), with a changelog
+directory or rule loses its tests. Releases are tagged (`?ref=v0.1.2`), with a changelog
 entry for every version.
