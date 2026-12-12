@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+# Version of bh (build-helpers) the check job installs.
+env:
+  BH_VERSION: v0.2.0
+
 jobs:
   # Mondays: rebuild master so the project cards get fresh GitHub stats.
   refresh:
@@ -32,17 +36,43 @@ jobs:
   check:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    env:
+      # bh run writes each step here: what ran, how long, and whether it passed.
+      BH_REPORT: ${{ github.workspace }}/bh-report.json
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      # bh: the shared CI helpers (github.com/ccn8-caleb/build-helpers).
+      - name: Install bh
+        run: go install github.com/ccn8-caleb/build-helpers/cmd/bh@${{ env.BH_VERSION }}
       - name: gofmt
-        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+        run: |
+          bh run --name gofmt -- sh -c '
+            unformatted=$(gofmt -l .)
+            if [ -n "$unformatted" ]; then
+              echo "::error::These files need gofmt:" $unformatted
+              exit 1
+            fi'
       - name: go vet
-        run: go vet ./...
+        run: bh run --name "go vet" -- go vet ./...
       - name: Tests (builds the site, checks internal links)
-        run: go test ./...
+        run: bh run --name "go test" -- go test ./...
+      # What ran, how long it took and what failed, on the run's page. A job
+      # that stopped before any bh step has no report.
+      - name: Summarise the bh report
+        if: always() && hashFiles('bh-report.json') != ''
+        run: bh report summary --format markdown | bh github summary
+      # Kintsugi imports this into its Pipelines page. It looks for
+      # artifacts named bh-report or bh-report-<job>.
+      - name: Keep the bh report
+        if: always() && hashFiles('bh-report.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: bh-report-${{ github.job }}
+          path: bh-report.json
+          retention-days: 30
 
   build:
     needs: check
