@@ -1,6 +1,7 @@
 package site
 
 import (
+	"html/template"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -40,6 +41,42 @@ func TestDraftsStayOutOfProduction(t *testing.T) {
 	home, _ := os.ReadFile(filepath.Join(out, "index.html"))
 	if strings.Contains(string(home), ">draft<") {
 		t.Error("draft badge on the production home page")
+	}
+}
+
+// A Japanese file that translates only the front matter keeps the English body,
+// which must say it's English; a translated body must not.
+func TestEnglishBodyUnderJapaneseTitle(t *testing.T) {
+	dir := t.TempDir()
+	for name, text := range map[string]string{
+		"a.md": "---\ntitle: A\n---\nhello\n", "a.ja.md": "---\ntitle: あ\n---\n",
+		"b.md": "---\ntitle: B\n---\nhello\n", "b.ja.md": "---\ntitle: び\n---\nこんにちは\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := map[string]string{}
+	err := eachMarkdown(dir, "ja", "/ja", func(slug, _ string, _ [][]byte, body template.HTML) error {
+		got[slug] = string(body)
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(got["a"], `<div lang="en">`) {
+		t.Errorf("English body isn't tagged: %q", got["a"])
+	}
+	if strings.Contains(got["b"], "lang=") {
+		t.Errorf("Japanese body is tagged as English: %q", got["b"])
+	}
+}
+
+func TestRoadmapPageLeavesOutOptedOutProjects(t *testing.T) {
+	out := buildFixture(t, false)
+	b, _ := os.ReadFile(filepath.Join(out, "roadmap", "index.html"))
+	if !strings.Contains(string(b), "/projects/kintsugi/") || strings.Contains(string(b), "/projects/shaberi/") {
+		t.Error("the roadmap page should list Kintsugi and not Shaberi (roadmap_page: false)")
 	}
 }
 

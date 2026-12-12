@@ -150,8 +150,10 @@ type Project struct {
 	RepoNote string      `yaml:"repo_note"` // shown instead of a repo link
 	Stack    []string    `yaml:"stack"`
 	Roadmap  []Milestone `yaml:"roadmap"`
-	Preview  *Preview    `yaml:"preview"` // how tools/shots captures the mockup screenshots
-	Brand    *Brand      `yaml:"brand"`   // shown instead of a mockup: a logo, icon or the site's wordmark
+	// RoadmapPage false keeps the roadmap off /roadmap/; the project page still shows it.
+	RoadmapPage *bool    `yaml:"roadmap_page"`
+	Preview     *Preview `yaml:"preview"` // how tools/shots captures the mockup screenshots
+	Brand       *Brand   `yaml:"brand"`   // shown instead of a mockup: a logo, icon or the site's wordmark
 
 	Slug   string        `yaml:"-"`
 	Body   template.HTML `yaml:"-"`
@@ -324,6 +326,11 @@ func checkStatus(m Milestone) error {
 	return fmt.Errorf("milestone %q: status must be done, now, next or later, not %q", m.Title, m.Status)
 }
 
+// OnRoadmapPage reports whether the project is listed on /roadmap/.
+func (p *Project) OnRoadmapPage() bool {
+	return len(p.Roadmap) > 0 && (p.RoadmapPage == nil || *p.RoadmapPage)
+}
+
 // ProjectsIn returns the projects of one group, in order.
 func (c *Content) ProjectsIn(group string) []*Project {
 	var out []*Project
@@ -394,7 +401,8 @@ func decodeAll(fms [][]byte, dst any) error {
 // language its text came in, front matter and rendered body. When lang isn't
 // English and <slug>.<lang>.md exists, its front matter is passed after the
 // English one's (so fn decodes it on top) and its body, if any, replaces the
-// English body. Internal links in bodies get the language prefix. A missing
+// English body; an English body under a translated title is tagged lang="en".
+// Internal links in bodies get the language prefix. A missing
 // dir is fine.
 func eachMarkdown(dir, lang, prefix string, fn func(slug, lang string, fms [][]byte, body template.HTML) error) error {
 	files, err := filepath.Glob(filepath.Join(dir, "*.md"))
@@ -417,7 +425,7 @@ func eachMarkdown(dir, lang, prefix string, fn func(slug, lang string, fms [][]b
 		if err != nil {
 			return err
 		}
-		got := "en"
+		got, bodyLang := "en", "en"
 		var trFM []byte
 		if lang != "en" {
 			tr := filepath.Join(dir, slug+"."+lang+".md")
@@ -428,7 +436,7 @@ func eachMarkdown(dir, lang, prefix string, fn func(slug, lang string, fms [][]b
 				}
 				trFM, got = tfm, lang
 				if strings.TrimSpace(string(tbody)) != "" {
-					body = tbody
+					body, bodyLang = tbody, lang
 				}
 			}
 		}
@@ -436,7 +444,11 @@ func eachMarkdown(dir, lang, prefix string, fn func(slug, lang string, fms [][]b
 		if trFM != nil {
 			fms = append(fms, trFM)
 		}
-		if err := fn(slug, got, fms, localizeLinks(markdown(string(body)), prefix)); err != nil {
+		html := localizeLinks(markdown(string(body)), prefix)
+		if bodyLang != got && html != "" { // translated front matter, English body
+			html = `<div lang="en">` + html + `</div>`
+		}
+		if err := fn(slug, got, fms, html); err != nil {
 			return fmt.Errorf("%s: %w", f, err)
 		}
 	}

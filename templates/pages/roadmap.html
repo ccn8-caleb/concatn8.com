@@ -23,7 +23,7 @@
 
 <section>
   <h2>{{t "Projects"}}</h2>
-  {{range .Projects}}{{if .Roadmap}}
+  {{range .Projects}}{{if .OnRoadmapPage}}
   <div class="roadmap-project g-{{.Group}} p-{{.Slug}}" {{langattr .Lang}}>
     <h3><a href="{{.Path}}">{{.Title}}</a></h3>
     {{template "milestones" .Roadmap}}
