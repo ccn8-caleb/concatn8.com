@@ -25,8 +25,14 @@ roadmap:
     when: 0.7.0
     status: done
   - title: Repositories, pull requests and CI runs read from GitHub, with CI reports imported from Actions artifacts
-    status: now
+    when: 0.7.2
+    status: done
     detail: Read-only, with a sync interval you set, and conditional requests so a quiet repository costs almost nothing.
+  - title: A redesigned Overview, with cards that open what's behind their number and a full-screen HUD
+    when: 0.7.2
+    status: done
+  - title: A documentation site, rolled out with each release
+    status: next
   - title: Template builder writes into your repo through the VSCode bridge
     status: next
   - title: Several secret stores, with rotation through the store and a second approver
@@ -52,8 +58,9 @@ and an admin can do.
 |---|---|
 | **Operator portal** | Go API with an Astro UI built into a single binary. Sign-in with password plus authenticator, or SSO through Microsoft 365 or Authentik. Invitation-only accounts with viewer, operator and admin roles, and an audit log of every change. |
 | **Policy scanning** | `kintsugi-audit`, a CLI that checks Kubernetes labels, Terraform tags and Docker labels against repository policy, locally or in CI, and fails on violations. |
-| **Live infrastructure view** | Running containers with CPU, memory, health and networks, plus summary cards backed by real metrics, including an estimated hosting cost. |
+| **Live infrastructure view** | Running containers with CPU, memory, health and networks, plus summary cards backed by real metrics, including an estimated hosting cost. Click a card to see what's behind its number, or put them all on a wall display with HUD mode, which lists what changes. |
 | **Pipelines** | Every CI step run through [build-helpers](/projects/build-helpers/)' `bh run`, with each step's outcome and duration, and which steps are slowest and fail most. |
+| **Repositories** | Open pull requests with their review and CI state, branches, and commits waiting for a release, synced read-only from GitHub. |
 | **Configs and secrets** | What the repository declares, what running containers use and what the secret store (OpenBao, Vault or AWS SSM) holds, side by side. It reads metadata only: secret values never reach the portal. |
 | **Template builder** | Drag-and-drop building blocks for Terraform, Kubernetes and GitHub Actions. Operators draft, admins publish, with a live preview and policy check. |
 | **VSCode bridge** | Opens repository files and runs CLI commands in VSCode from the portal, each command after you confirm it. |
