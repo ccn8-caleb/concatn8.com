@@ -26,8 +26,8 @@ Set `GITHUB_TOKEN` (or `GH_TOKEN`) to avoid API rate limits; `-offline` uses the
 | `content/site.yaml` | Name, tagline, intro, home-page highlights, "Right now", project groups, links |
 | `content/cloud.yaml` | Certifications, professional experience, skills |
 | `content/roadmap.yaml` | Goals and personal learning roadmap |
-| `content/projects/*.md` | One file per project: front matter (summary, why, stack, roadmap) + case study |
-| `content/notes/*.md` | Notes; `draft: true` keeps them out of production |
+| `content/projects/*.md` | One file per project: front matter (summary, why, stack, roadmap) + case study. `featured: true` puts it under "Selected work"; `roadmap_page: false` keeps its roadmap off `/roadmap/` |
+| `content/notes/*.md` | Notes; `date` is the day of the commit the note describes, with later changes added as dated updates; `draft: true` keeps them out of production |
 | `content/pages/*.md` | Free-form pages at `/<file name>/`; `nav: true` adds them to the header |
 | `templates/`, `static/` | Layout, styles, theme switch |
 | `diagrams/` | draw.io starting points for architecture diagrams |
@@ -161,15 +161,10 @@ Every screen is captured twice, light (`<slug>-desktop.webp`) and dark
 theme. Apps that follow the system setting need no `theme_key`; the tool emulates
 `prefers-color-scheme` too.
 
-Kintsugi has no public deployment, so its screens come from a local dev-mode portal
-(the same setup as its Playwright tests). The capture blurs the host's container
-names and hides the dev-mode 2FA badge:
-
-    # in ../kintsugi/portal: KINTSUGI_DEV_MODE=true DEV_BYPASS_2FA=true PORT=9594 \
-    #   PUBLIC_URL=http://localhost:9594 KINTSUGI_REPO_ROOT=.. \
-    #   DATABASE_URL=postgres://…/kintsugi_e2e go run ./cmd/server
-    SHOTS_LOGIN='{"email":"admin@kintsugi.local","password":"kintsugi-dev","totp":"000000"}' \
-      go -C tools/shots run . -only kintsugi
+Kintsugi's screens come from its public demo
+([kintsugi-demo.concatn8.com](https://kintsugi-demo.concatn8.com), synthetic data),
+with the demo banner hidden. Without Google Chrome installed, point `-chrome` at
+another Chromium, such as Playwright's.
 
 Re-run it after a project's front page changes, then commit the new images.
 

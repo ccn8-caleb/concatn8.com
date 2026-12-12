@@ -24,13 +24,13 @@ highlights:
     label: ログイン不要・無料の日本語学習ツールを公開中
     href: /projects/
   - value: JLPT N2
-    label: 2026年12月に受験予定 · 次は CKA（2027年第1四半期）
+    label: 2026年12月に受験、結果は2027年初めに発表 · 次は CKA
     href: /roadmap/
 
 now:
-  - 2026年12月の **JLPT N2** に向けて勉強中
-  - リポジトリの公開に向けて、Kintsugi のテンプレートビルダーを仕上げ中
-  - Reibun の文法カタログを JLPT N5〜N1 の全範囲へ拡充中
+  - 12月に **JLPT N2** を受験し、いまは日本語を話す自信を伸ばしているところ
+  - "**Kintsugi** を GitHub とつなぎ、リポジトリ・プルリクエスト・CI の実行を一か所にまとめる作業中"
+  - "**infra-nexus** の Kubernetes レイヤーを、クラスターごとに選んで使えるモジュールへ再構成中"
   - 2027年第1四半期の **Certified Kubernetes Administrator** 試験に向けて勉強中
 
 groups:

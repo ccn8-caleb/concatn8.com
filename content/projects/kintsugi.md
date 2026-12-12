@@ -3,34 +3,37 @@ title: Kintsugi
 group: infrastructure
 order: 1
 featured: true
-status: In development
-summary: An operator portal and platform blueprint that brings mixed infrastructure stacks into one control tower, written in Go.
-repo_note: The repository opens to the public soon.
-preview:  # no public deployment yet: a local dev-mode portal (see README, "Project screenshots")
-  url: http://localhost:9594/
-  login: /api/v1/auth/login
-  manual: true
+status: Alpha
+summary: An operator portal that brings mixed infrastructure stacks into one control tower, written in Go.
+url: https://kintsugi-demo.concatn8.com
+repo: ccn8-caleb/kintsugi
+preview:  # the public demo: synthetic data, answered in the browser
   theme_key: kintsugi_theme
-  # Hide the dev-mode 2FA badge; blur the host's container names (personal services).
-  css: "#twofa-status-badge { display: none !important } .container-icon-name { filter: blur(3px) }"
+  css: ".demo-banner { display: none !important }"
 why: |
   It's the app I wish I'd had at my last job: a clear-cut control tower where you can
   centralize mixed infrastructure stacks, get meaningful data out of them, and jump
   straight to the in-depth tooling when something needs doing.
-stack: [Go, Astro, PostgreSQL, Docker, OpenBao, Prometheus, Grafana, Playwright, GitHub Actions, Terraform (planned), Flux (planned)]
+stack: [Go, Astro, PostgreSQL, Docker, OpenBao, AWS SSM, Grafana, GitHub API, Playwright, GitHub Actions, build-helpers]
 roadmap:
-  - title: Template builder writes into your repo through the VSCode bridge
+  - title: Public repository and a live demo on synthetic data
+    when: 0.7.0
+    status: done
+  - title: Configs & secrets, compared across the repository, running containers and the secret store
+    status: done
+  - title: Pipelines, from build-helpers' step reports
+    when: 0.7.0
+    status: done
+  - title: Repositories, pull requests and CI runs read from GitHub, with CI reports imported from Actions artifacts
     status: now
-  - title: Open the repository to the public
-    when: December 2026
+    detail: Read-only, with a sync interval you set, and conditional requests so a quiet repository costs almost nothing.
+  - title: Template builder writes into your repo through the VSCode bridge
     status: next
-  - title: Cloud foundation in Terraform (accounts and IAM, networking, managed Kubernetes, databases)
+  - title: Several secret stores, with rotation through the store and a second approver
     status: next
-  - title: GitOps cluster state with Flux
+  - title: Clusters page on live data instead of samples
     status: later
-  - title: FinOps, including PR cost estimates and off-hours scaling
-    status: later
-  - title: Reference stack (SSO, Git hosting, chat, file storage, monitoring), grown from earlier self-hosting work
+  - title: Cost estimates on pull requests
     status: later
 ---
 
@@ -41,19 +44,19 @@ beautifully and with firmness."*
 
 ## What works today
 
+Try it in the browser: the [public demo](https://kintsugi-demo.concatn8.com) runs the
+real portal's UI on synthetic data, with a role switcher to see what a viewer, an operator
+and an admin can do.
+
 | Part | What it does |
 |---|---|
-| **Operator portal** | Go API with an Astro UI built into a single binary. Sign-in with password plus authenticator, or SSO through Authentik or Microsoft 365. Invitation-only accounts with viewer, operator and admin roles, and an audit log. |
+| **Operator portal** | Go API with an Astro UI built into a single binary. Sign-in with password plus authenticator, or SSO through Microsoft 365 or Authentik. Invitation-only accounts with viewer, operator and admin roles, and an audit log of every change. |
 | **Policy scanning** | `kintsugi-audit`, a CLI that checks Kubernetes labels, Terraform tags and Docker labels against repository policy, locally or in CI, and fails on violations. |
-| **Live infrastructure view** | Running containers with CPU, memory and health, plus summary cards backed by real metrics, including an estimated hosting cost. |
+| **Live infrastructure view** | Running containers with CPU, memory, health and networks, plus summary cards backed by real metrics, including an estimated hosting cost. |
+| **Pipelines** | Every CI step run through [build-helpers](/projects/build-helpers/)' `bh run`, with each step's outcome and duration, and which steps are slowest and fail most. |
+| **Configs and secrets** | What the repository declares, what running containers use and what the secret store (OpenBao, Vault or AWS SSM) holds, side by side. It reads metadata only: secret values never reach the portal. |
 | **Template builder** | Drag-and-drop building blocks for Terraform, Kubernetes and GitHub Actions. Operators draft, admins publish, with a live preview and policy check. |
-| **Monitoring and secrets** | Provisioned Grafana and Prometheus dashboards for the Docker host, and an OpenBao secret store for development (AWS SSM for real deployments). |
+| **VSCode bridge** | Opens repository files and runs CLI commands in VSCode from the portal, each command after you confirm it. |
 
-CI runs Go tests and Playwright browser tests on every change.
-
-## Where it's going
-
-Kintsugi separates the platform into four layers: a Terraform **cloud foundation**,
-stack-wide **config and secrets**, **GitOps** release management, and
-**observability and FinOps**. `Development` stays fast and cheap, while `Staging`
-and `Production` get strict isolation, dedicated data tiers and automated rollback.
+CI runs Go tests against a real PostgreSQL, UI unit tests, and Playwright browser
+tests against both the portal and the demo on every change.

@@ -28,9 +28,10 @@ roadmap:
     status: done
     detail: EKS と AKS は認証情報なしでリリースタグに追従します。CI では、kind がテスト中のコミットに追従します。
   - title: build-helpers を通した CI のステップごとのレポート（所要時間と、ジョブごとのまとめ）
-    status: next
-  - title: クラスターのアドオン（Envoy Gateway による Gateway API、cert-manager、workload identity を使う external-secrets）
-    status: next
+    status: now
+  - title: 各クラスターが選んで使うモジュールとしてのプラットフォーム（Envoy Gateway による Gateway API、cert-manager、workload identity を使う external-secrets、OpenBao、Prometheus と Grafana）
+    status: now
+    detail: モジュールはそれぞれ専用の Flux Kustomization で、依存するモジュールの準備ができてから適用されます。失敗しても止まるのはそれに依存するものだけです。CI では kind 上でモジュールごとに単体でテストしています。
   - title: Flux が適用したリリースを、コミットステータスとして GitHub に報告
     status: later
   - title: アドミッションポリシー

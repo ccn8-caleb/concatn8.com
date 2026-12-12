@@ -22,16 +22,14 @@ personal:
     when: July 2026
     status: done
   - title: JLPT N2
-    when: December 2026
+    when: exam taken December 2026
     status: now
-    detail: My reading is already close to N2 level. Speaking confidence is what I'm
-      building now, and it's a big part of why Shaberi exists.
+    detail: Results come out in early 2027. Speaking confidence is what I'm building now.
   - title: Go, deeper
     when: ongoing
     status: now
     detail: More of my tooling is in Go now, including Kintsugi's portal and audit CLI,
-      Reibun's dictionary tools and this site. Next comes more of Kintsugi's
-      infrastructure tooling.
+      build-helpers, Reibun's dictionary tools and this site.
   - title: Certified Kubernetes Administrator (CKA)
     when: Q1 2027
     status: next
