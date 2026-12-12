@@ -29,7 +29,7 @@ highlights:
 
 now:
   - 12月に **JLPT N2** を受験し、いまは日本語を話す自信を伸ばしているところ
-  - "**Kintsugi** を GitHub とつなぎ、リポジトリ・プルリクエスト・CI の実行を一か所にまとめる作業中"
+  - "**Kintsugi** のドキュメントサイトを、リリースのたびに更新される形で準備中"
   - "**infra-nexus** の Kubernetes レイヤーを、クラスターごとに選んで使えるモジュールへ再構成中"
   - 2027年第1四半期の **Certified Kubernetes Administrator** 試験に向けて勉強中
 
