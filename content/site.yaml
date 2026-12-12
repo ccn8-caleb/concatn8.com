@@ -34,13 +34,13 @@ highlights:
     label: free, no-login tools for learning Japanese
     href: /projects/
   - value: JLPT N2
-    label: sitting December 2026 · CKA next, Q1 2027
+    label: exam taken December 2026, results early 2027 · CKA next
     href: /roadmap/
 
 now:
-  - Preparing for the **JLPT N2** in December 2026
-  - Finishing Kintsugi's template builder before opening the repository
-  - Expanding Reibun's grammar catalog toward full JLPT N5–N1 coverage
+  - Building speaking confidence in Japanese, after taking the **JLPT N2** exam in December
+  - "Connecting **Kintsugi** to GitHub: repositories, pull requests and CI runs in one place"
+  - Rebuilding **infra-nexus**' Kubernetes layer as modules that each cluster picks from
   - Studying for the **Certified Kubernetes Administrator** exam, Q1 2027
 
 groups:

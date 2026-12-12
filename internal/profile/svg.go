@@ -10,39 +10,40 @@ import (
 // theme is the site's palette (static/css/site.css :root and its dark
 // values). Keep the two in step when the site's colors change.
 type theme struct {
-	name                               string // light or dark
-	bg, surface, text, muted, line     string
-	accent, accentBright, accentSoft   string
-	accent2, accent2Soft, gold, goldSo string
-	glow1, glow2                       string // rgb(... / a) as CSS writes them
+	name                             string // light or dark
+	bg, surface, text, muted, line   string
+	accent, accentBright, accentSoft string
+	accent2, accent2Soft, gold       string
+	glow1, glow2                     string // rgb(... / a) as CSS writes them
 }
 
 var themes = []theme{
 	{
 		name: "light", bg: "#fbfbfa", surface: "#ffffff", text: "#1d1f24", muted: "#5d6270", line: "#e3e4e8",
 		accent: "#4d7c0f", accentBright: "#84cc16", accentSoft: "#ecfccb",
-		accent2: "#7c3aed", accent2Soft: "#ede9fe", gold: "#8f6512", goldSo: "#f6eedb",
+		accent2: "#7c3aed", accent2Soft: "#ede9fe", gold: "#8f6512",
 		glow1: "rgb(132 204 22 / 0.20)", glow2: "rgb(124 58 237 / 0.10)",
 	},
 	{
 		name: "dark", bg: "#13151a", surface: "#1a1d24", text: "#e6e7eb", muted: "#9aa0ad", line: "#2a2e38",
 		accent: "#a3e635", accentBright: "#a3e635", accentSoft: "#1e2a0f",
-		accent2: "#b69cff", accent2Soft: "#282040", gold: "#e3b65f", goldSo: "#352c1b",
+		accent2: "#b69cff", accent2Soft: "#282040", gold: "#e3b65f",
 		glow1: "rgb(163 230 53 / 0.09)", glow2: "rgb(167 139 250 / 0.12)",
 	},
 }
 
 // tint is a project's color, as the site's .g-* and .p-* classes set it.
-type tint struct{ fg, bright, soft string }
+// The status pill has its own pair: Kintsugi's is green, not gold.
+type tint struct{ bright, pill, pillSoft string }
 
 func (t theme) tint(group, slug string) tint {
 	switch {
 	case slug == "kintsugi":
-		return tint{t.gold, t.gold, t.goldSo}
+		return tint{t.gold, t.accent, t.accentSoft}
 	case group == "japanese":
 		return tint{t.accent2, t.accent2, t.accent2Soft}
 	default:
-		return tint{t.accent, t.accentBright, t.accentSoft}
+		return tint{t.accentBright, t.accent, t.accentSoft}
 	}
 }
 
@@ -368,8 +369,8 @@ func projectChip(fs *fonts, t theme, l layout, ch chip) (string, error) {
 		} else if 20+ww > x-8 {
 			y = 10
 		}
-		c.add(`<rect x="%s" y="%s" width="%s" height="22" rx="11" fill="%s"/>`, num(x), num(y), num(w+18), tn.soft)
-		if err := c.text(pill, ch.status, x+9, y+15.5, tn.fg); err != nil {
+		c.add(`<rect x="%s" y="%s" width="%s" height="22" rx="11" fill="%s"/>`, num(x), num(y), num(w+18), tn.pillSoft)
+		if err := c.text(pill, ch.status, x+9, y+15.5, tn.pill); err != nil {
 			return "", err
 		}
 	}

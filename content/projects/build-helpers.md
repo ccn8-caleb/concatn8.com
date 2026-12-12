@@ -2,6 +2,7 @@
 title: build-helpers
 group: infrastructure
 order: 2
+featured: true
 summary: "`bh`, one Go binary of CI/CD helpers: Terraform plan gates, registry logins and image pushes, and container releases to Amazon ECS, Azure Container Apps and Kubernetes from GitLab CI or GitHub Actions."
 url: https://build-docs.concatn8.com
 repo: ccn8-caleb/build-helpers
@@ -40,10 +41,16 @@ roadmap:
     status: done
     detail: bh now reads the replicas' state, so a missing image or a crashing container fails the deploy in about a minute. Verified on Azure.
   - title: "`bh run -- <command>`: run any tool's command unchanged, timed, across directories, with a JSON report"
-    status: next
+    when: 0.1.18
+    status: done
     detail: The tool's own flags, with nothing new to learn. bh only adds what goes around the command.
-  - title: Reports that steps and jobs share, summarised into the GitHub job summary or a pull request comment
-    status: next
+  - title: Reports that steps and jobs share, summarised as a table for the GitHub job summary
+    when: 0.1.19
+    status: done
+  - title: "0.2.0: every CI step wrapped, reported and checked, with custom resources validated against their CRDs"
+    when: 0.2.0
+    status: done
+    detail: bh is now the wrapper every CI step runs through, not just a set of deploy helpers. Kintsugi's Pipelines page and infra-nexus' CI read its reports.
   - title: Ready-made pipeline templates (a GitHub composite action and a GitLab CI component)
     status: later
 ---
@@ -55,9 +62,10 @@ is at [build-docs.concatn8.com](https://build-docs.concatn8.com).
 
 | Group | What it's for |
 | --- | --- |
+| `bh run` / `bh report` | Run any command unchanged, timed and recorded as a JSON report; summarise a job's steps as a table |
 | `bh terraform` | Formatting and validation checks, plan summaries for pull requests, a "no destroys" gate |
 | `bh github` | Step outputs, job summaries and pull request comments that update in place |
-| `bh kubernetes` | Deploys and scaling, waiting on rollouts in parallel, AKS and EKS credentials, flagging `:latest` and unpinned images |
+| `bh kubernetes` | Deploys and scaling, waiting on rollouts in parallel, AKS and EKS credentials, flagging `:latest` and unpinned images, validating manifests and custom resources |
 | `bh docker` | Registry login on AWS, Azure, Google Cloud or anywhere else; tags every job agrees on; pushes |
 | `bh ecs` / `bh aca` | Deploy an image to an ECS service or a Container App, wait for it, and show why it failed |
 | `bh release` | A whole container release (push, deploy, clean up) configured once through pipeline variables |
@@ -71,8 +79,8 @@ pipeline number from GitLab CI or GitHub Actions alike, and a canary mode deploy
 pre-environment and scales it back down if the release fails.
 
 **Failures that explain themselves.** A deploy doesn't just time out. When ECS tasks
-stop, `bh ecs deploy` prints why; when Azure gives up on a Container App revision,
-`bh aca` fails and prints its system logs; when a pod can't pull its image or keeps
+stop, `bh ecs deploy` prints why; when a Container App can't start, `bh aca` fails
+within about a minute and prints its system logs; when a pod can't pull its image or keeps
 crashing, `bh kubernetes deploy` fails at once with the container's last log lines.
 
 **Tested against real clouds.** End-to-end tests build short-lived environments in

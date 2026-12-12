@@ -2,7 +2,6 @@
 title: Shaberi
 group: japanese
 order: 12
-featured: true
 status: Live
 summary: Shadow everyday Japanese phrases and get scored on words, pitch accent and rhythm, with arcade mini-games to keep you speaking.
 url: https://shaberi.concatn8.com
@@ -15,6 +14,7 @@ why: |
   plan is a ton of mini-games that make climbing the spoken-Japanese ladder easier for
   people who are struggling.
 stack: [JavaScript, Web Audio, YIN pitch tracking, Whisper (on-device, transformers.js), PWA, GitHub Actions, GitHub Pages]
+roadmap_page: false  # shown on this project's page only
 roadmap:
   - title: Many more mini-games for spoken practice
     status: now

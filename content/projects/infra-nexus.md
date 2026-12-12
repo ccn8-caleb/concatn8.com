@@ -2,6 +2,7 @@
 title: infra-nexus
 group: infrastructure
 order: 3
+featured: true
 status: Growing
 summary: Reference infrastructure, tested in CI. Terraform modules for AWS, the AWS and Azure environments built from them, and the Kubernetes layer that runs on those clusters.
 repo: ccn8-caleb/infra-nexus
@@ -37,9 +38,10 @@ roadmap:
     status: done
     detail: EKS and AKS follow the release tags, with no credentials. In CI, kind follows the commit under test.
   - title: Step-by-step reports from CI, with durations and a summary for every job, through build-helpers
-    status: next
-  - title: Cluster add-ons (Gateway API with Envoy Gateway, cert-manager, external-secrets on workload identity)
-    status: next
+    status: now
+  - title: The platform as modules each cluster picks from (Gateway API with Envoy Gateway, cert-manager, external-secrets on workload identity, OpenBao, Prometheus and Grafana)
+    status: now
+    detail: Each module is reconciled by its own Flux Kustomization once the modules it needs are ready, so one that fails holds up only what needs it. Each is tested on its own on kind in CI.
   - title: Flux reporting each release it applies back to GitHub, as a commit status
     status: later
   - title: Admission policy

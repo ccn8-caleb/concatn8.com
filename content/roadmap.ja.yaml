@@ -25,18 +25,16 @@ personal:
     when: 2026年7月
     status: done
   - title: JLPT N2
-    when: 2026年12月
+    when: 2026年12月に受験
     status: now
     detail: |
-      読解はすでに N2 レベルに近づいています。いま伸ばしているのは話すことへの
-      自信で、Shaberi をつくった大きな理由でもあります。
+      結果は2027年初めに発表されます。いま伸ばしているのは、話すことへの自信です。
   - title: Go をさらに深く
     when: 継続中
     status: now
     detail: |
-      Kintsugi のポータルと監査 CLI、Reibun の辞書ツール、そしてこのサイトなど、
-      自作ツールの多くを Go で書くようになりました。次は Kintsugi のインフラツールを
-      さらに Go で書いていきます。
+      Kintsugi のポータルと監査 CLI、build-helpers、Reibun の辞書ツール、そして
+      このサイトなど、自作ツールの多くを Go で書くようになりました。
   - title: Certified Kubernetes Administrator（CKA）
     when: 2027年第1四半期
     status: next
